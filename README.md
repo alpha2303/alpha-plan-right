@@ -43,9 +43,11 @@ mkdir -p ~/.claude/commands/planright-lib && \
 `planright.md` and `planright-prompt.md` are the content and reasoning; the
 three files in `planright-lib/` are the standardized, pre-built docx and
 chart generators — the agent fills in JSON content, it never writes new
-generation code. This also means [uv](https://docs.astral.sh/uv/) needs to
-be installed for the chart scripts (`pip`/`python3` are not required — `uv
-run --with` installs matplotlib/numpy on the fly).
+generation code. By default the chart scripts run under plain `python`, so
+you'll need `python` on PATH with `matplotlib` and `numpy` installed. If you'd
+rather not manage that yourself, tell Claude to use [uv](https://docs.astral.sh/uv/)
+instead (e.g. "use uv for the Python commands") — `uv run --with` installs
+matplotlib/numpy on the fly with no pre-install needed.
 
 Restart Claude Code, then use it from any directory:
 
@@ -219,7 +221,7 @@ closed.
 |---|---|---|---|
 | API key needed | No | No | Yes |
 | Node.js needed | No | No | 18+ |
-| [uv](https://docs.astral.sh/uv/) needed (for charts) | Yes | Yes | Yes |
+| Python needed (for charts) | matplotlib, numpy on PATH — or [uv](https://docs.astral.sh/uv/) | matplotlib, numpy on PATH — or [uv](https://docs.astral.sh/uv/) | Direct `python` by default (install matplotlib, numpy, pdfminer.six, python-docx yourself), or pass `--uv` to auto-install via [uv](https://docs.astral.sh/uv/) |
 | Install step | 1 curl command | .skill file | none |
 
 ---

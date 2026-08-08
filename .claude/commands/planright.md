@@ -14,10 +14,12 @@ it directly before continuing.
 
 ## Step 2 — Extract the resume
 
-If a file is attached to this message, read it. Claude reads PDFs natively. For DOCX:
+If a file is attached to this message, read it. Claude reads PDFs natively. For DOCX,
+use plain `python` (requires `python-docx` already installed) unless the user has
+said to use `uv` instead, in which case prefix with `uv run --with python-docx`:
 
 ```bash
-uv run --with python-docx python -c "
+python -c "
 import docx, sys
 doc = docx.Document(sys.argv[1])
 print('\n'.join(p.text for p in doc.paragraphs if p.text.strip()))
@@ -88,12 +90,15 @@ Follow the master prompt's VISUALS REQUIREMENTS and WORD DOCUMENT
 REQUIREMENTS sections to build the JSON data described there — the shape
 is fully specified by those sections' prose (schema files are not fetched
 by this install path; infer the JSON shape from the section descriptions
-rather than asking the user for a schema file). Then run:
+rather than asking the user for a schema file). Then run (plain `python`,
+requires `matplotlib`/`numpy` already installed; if the user has said to
+use `uv` instead, prefix each chart command with `uv run --with matplotlib`
+/ `uv run --with matplotlib --with numpy`):
 
 ```bash
 cd $(mktemp -d)
-uv run --with matplotlib ~/.claude/commands/planright-lib/chart_gantt.py gantt.json chart_gantt.png
-uv run --with matplotlib --with numpy ~/.claude/commands/planright-lib/chart_radar.py radar.json chart_radar.png
+python ~/.claude/commands/planright-lib/chart_gantt.py gantt.json chart_gantt.png
+python ~/.claude/commands/planright-lib/chart_radar.py radar.json chart_radar.png
 node ~/.claude/commands/planright-lib/build_docx.mjs docx_input.json roadmap.docx
 ```
 

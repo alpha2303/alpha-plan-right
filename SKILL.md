@@ -58,10 +58,12 @@ inputs exist.
 **Resume — from attached file or inline text:**
 
 If the user attached a file, read it. Claude can read PDF files natively.
-For DOCX files, use the bash tool to extract text:
+For DOCX files, use the bash tool to extract text. Use plain `python`
+(requires `python-docx` already installed) unless the user has said to use
+`uv` instead, in which case prefix with `uv run --with python-docx`:
 
 ```bash
-uv run --with python-docx python -c "
+python -c "
 import docx, sys
 doc = docx.Document(sys.argv[1])
 print('\n'.join(p.text for p in doc.paragraphs if p.text.strip()))
@@ -172,10 +174,12 @@ builder.
 
 1. Write `gantt_input.json` and `radar_input.json` matching
    `references/builders/schema/{gantt,radar}-input.schema.json`
-2. Run:
+2. Run (plain `python`, requires `matplotlib`/`numpy` already installed;
+   if the user has said to use `uv` instead, prefix each command with
+   `uv run --with matplotlib` / `uv run --with matplotlib --with numpy`):
    ```bash
-   uv run --with matplotlib references/builders/chart_gantt.py gantt_input.json chart_gantt.png
-   uv run --with matplotlib --with numpy references/builders/chart_radar.py radar_input.json chart_radar.png
+   python references/builders/chart_gantt.py gantt_input.json chart_gantt.png
+   python references/builders/chart_radar.py radar_input.json chart_radar.png
    ```
 3. Write `docx_input.json` matching
    `references/builders/schema/docx-input.schema.json`, referencing the two
