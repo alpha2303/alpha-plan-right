@@ -15,3 +15,7 @@ npm-debug.log*
 
 # Skill packaging output
 *.skill
+
+# Skill I/O
+.inputs/**
+.outputs/**
