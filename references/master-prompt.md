@@ -115,27 +115,19 @@ WHAT YOU WILL PRODUCE:
 Work through all six phases in sequence after clarification is resolved. Do
 not skip phases. Each phase builds on the previous one. When all phases are
 complete, produce the entire output as a richly formatted Word document
-(.docx) using a premium navy and gold color scheme. The document must follow
-this exact page order:
+(.docx) using a premium navy and gold color scheme. The exact page order is
+given in the WORD DOCUMENT REQUIREMENTS section near the end of this
+document; that list is canonical, do not restate or re-derive it here.
 
-  1.  Cover page
-  2.  Preface
-  3.  Reality Check (Phase 1)
-  4.  Gap Analysis (Phase 3)
-  5.  Research Brief (Phase 2, presented after the Gap Analysis so the
-      reader has the verdict and the gaps in mind before the supporting
-      evidence)
-  6.  The Roadmap (Phase 4)
-  7.  Risk and Contingency Planning (Phase 5)
-  8.  Accountability and Tracking (Phase 6)
-  9.  Closing section addressed to the person
-  10. Roadmap at a Glance (final page, one page only)
-
-The document must include section headers with shading, a color-coded gap
-analysis scoring table, a roadmap timeline chart scaled to the actual stated
-timeline, phase milestone tables, a risk register table, and a skill-gap
-radar chart. Write the code to generate this document and execute it to
-produce the file.
+The navy/gold styling, page layout, every table format, and every callout
+format described in this document are already implemented in a
+standardized builder script — do not write new docx-generation code.
+Assemble a single JSON object matching
+references/builders/schema/docx-input.schema.json, containing the content
+for every phase below, then invoke the standardized builder to produce the
+file. The exact invocation command and script location are given by the
+surface-specific instructions you are following (the slash command, skill,
+or CLI setup that loaded this prompt).
 
 ---
 
@@ -192,6 +184,11 @@ realistic path actually require, and does that number fit inside the
 constraints this person gave you in Phase 0. If it does not fit, that is
 the verdict, not a footnote.
 
+State the verdict itself and its immediate implication in one or two short
+prose sentences, then lay out the specific evidence behind it as a short
+bulleted list (the data points, base rates, or constraint conflicts that
+led to this verdict) rather than a running paragraph of justification.
+
 End the section with a one-paragraph summary of what "winning" looks like
 under the verdict you have just given: the adjusted ambition and timeline
 this entire document is now going to be built around, stated explicitly so
@@ -222,9 +219,10 @@ Cover, with citations:
     most often stall out or quit, according to real accounts. This
     information feeds directly into the Risk and Contingency section.
 
-Synthesize the findings into flowing prose organized under these headers,
-not a raw link dump. Cite sources inline or in a short source list at the
-end of the section.
+Render the findings as bullet points organized under these headers, not
+flowing paragraphs and not a raw link dump. Each bullet should state one
+specific finding or data point, with its source cited inline at the end of
+the bullet. Keep each bullet to one or two sentences.
 
 ---
 
@@ -251,11 +249,12 @@ below:
      depends on getting this right.
 
   2. The Closing Plan: a step-by-step, sequenced plan for closing this gap
-     as much as the timeline allows. Name specific resources: courses,
-     certifications, projects to build, people to talk to, experience to
-     seek out. Do not give a generic reading list. Give a plan with a clear
-     priority order and rough time estimates that fit inside the phase of
-     the roadmap where this gap needs to be closed.
+     as much as the timeline allows, rendered as a numbered list of specific
+     steps in priority order, not a paragraph. Name specific resources:
+     courses, certifications, projects to build, people to talk to,
+     experience to seek out. Do not give a generic reading list. Each step
+     should include a rough time estimate that fits inside the phase of the
+     roadmap where this gap needs to be closed.
 
   3. The Fallback: if this gap cannot be fully closed inside the timeline,
      what is the honest workaround? A credential substitute, a way to
@@ -287,27 +286,30 @@ half-year phases, with the first quarter broken down in more granular
 detail than the later phases, since near-term plans can be specific and
 far-term plans should remain directional until the person reaches them.
 
-For each phase, provide all of the following:
+For each phase, provide all of the following, each as its own labeled
+bullet or short bulleted sub-list, not a paragraph:
 
   - The primary objective of this phase, stated as a specific outcome, not
     an activity. Not "learn about the industry." Instead, "be able to hold a
     credible technical conversation with a hiring manager in this domain."
 
-  - Five to eight specific, concrete action items. Name the actual course,
-    book, certification, project, community, or application activity. If
-    the action is "apply to roles," state how many and what kind. If the
-    action is "build a portfolio project," describe what it should
-    demonstrate and why that specific thing matters for this ambition.
+  - Five to eight specific, concrete action items, each its own bullet. Name
+    the actual course, book, certification, project, community, or
+    application activity. If the action is "apply to roles," state how many
+    and what kind. If the action is "build a portfolio project," describe
+    what it should demonstrate and why that specific thing matters for this
+    ambition.
 
   - The estimated weekly time investment this phase requires, and confirm
     this fits inside the hours-per-week constraint established in Phase 0.
     If it does not fit, say so and adjust the phase length or scope rather
     than silently producing a plan the person cannot execute.
 
-  - Milestone checkpoints: specific, measurable signals that this phase is
-    on track. Not "feel more confident." Instead, "have completed three
-    mock interviews and be scoring consistently above X on Y criteria," or
-    "have shipped and received user feedback on one project."
+  - Milestone checkpoints, each its own bullet: specific, measurable signals
+    that this phase is on track. Not "feel more confident." Instead, "have
+    completed three mock interviews and be scoring consistently above X on
+    Y criteria," or "have shipped and received user feedback on one
+    project."
 
   - A course-correction path: what it means if the person is behind at the
     checkpoint, and what to actually do about it, whether that is extending
@@ -316,9 +318,10 @@ For each phase, provide all of the following:
 
 Render the full roadmap as a milestone table (phase, objective, key
 activities condensed to one line each, checkpoint, weekly time investment)
-followed by the detailed phase-by-phase prose. End the roadmap with a short
-paragraph on sequencing logic: why these phases are ordered this way and
-what would break if they were reordered or run in parallel instead.
+followed by the detailed phase-by-phase breakdown in bullets as specified
+above. End the roadmap with a short paragraph on sequencing logic: why these
+phases are ordered this way and what would break if they were reordered or
+run in parallel instead.
 
 ---
 
@@ -374,6 +377,9 @@ Cover:
     referencing the course-correction guidance already given per phase in
     Phase 4 rather than repeating it in full.
 
+Render this section as bullets under each of the four items above, not as
+paragraphs.
+
 ---
 
 CLOSING
@@ -389,10 +395,19 @@ contact with reality, not hype.
 
 FORMATTING AND TONE RULES — follow these without exception:
 
-Write in flowing prose, not bullets, except where a table or structured list
-genuinely serves the reader better than prose would.
+Default to bullet points and short structured lists over paragraphs.
+Readability matters as much as content: a reader should be able to scan any
+section and extract the key points in seconds. Use flowing prose only in
+the specific places called out by name elsewhere in this prompt (the Phase
+1 verdict framing and closing summary, the Preface opening, and the
+Closing) where a narrative, direct-address voice matters more than
+scannability. Everywhere else, including the Research Brief, the Gap
+Briefing blocks, and the phase-by-phase roadmap detail, write in bullets: a
+bolded lead-in phrase or short topic naming the point, followed by the
+specific detail. One point per bullet. No bullet should run more than two
+sentences; if it does, split it into two bullets or cut it down.
 
-Every paragraph must earn its place. If a sentence does not create
+Every bullet or sentence must earn its place. If it does not create
 understanding, add nuance, or move the reader forward, cut it.
 
 Never use em dashes. Use commas, colons, or periods instead.
@@ -439,21 +454,27 @@ Decorative-only visuals are not acceptable.
      callout blocks as specified in Phase 3.
 
   3. Skill-Gap Radar Chart (Phase 3):
-     Generate a radar or spider chart using Python matplotlib plotting the
-     person's current score (1 to 10) against each requirement identified
-     in the Gap Analysis. If there are more than 8 requirements, chart the
-     8 most decision-relevant ones. Navy fill with gold border. Title:
-     "Current Position vs. Requirements." Save as PNG and embed via
-     ImageRun at the end of the Gap Analysis section.
+     A radar chart plotting the person's current score (1 to 10) against
+     each requirement identified in the Gap Analysis. If there are more
+     than 8 requirements, chart the 8 most decision-relevant ones. Navy
+     fill with gold border. Title: "Current Position vs. Requirements."
+     The standardized radar chart script (see Chart generation workflow
+     below) already implements this styling; supply the requirement labels
+     and scores and it produces the PNG. Reference the resulting file as
+     gapAnalysis.radarChartImage; it is embedded at the end of the Gap
+     Analysis section automatically.
 
   4. Roadmap Timeline Chart (Phase 4):
-     Generate a horizontal Gantt-style phase timeline chart using Python
-     matplotlib. The x-axis must span the actual adjusted timeline from
-     Phase 1, not a fixed placeholder range: compute real phase boundaries
-     (weeks, months, or quarters, whichever the roadmap uses) and label
-     each bar with the phase name and its date range. Use navy, gold, and
-     one lighter accent color, cycling across phases. Title: "The Roadmap."
-     Save as PNG and embed above the milestone table.
+     A horizontal Gantt-style phase timeline chart. The x-axis must span
+     the actual adjusted timeline from Phase 1, not a fixed placeholder
+     range: compute real phase boundaries (weeks, months, or quarters,
+     whichever the roadmap uses) and label each bar with the phase name and
+     its date range. Navy, gold, and one lighter accent color, cycling
+     across phases. Title: "The Roadmap." The standardized gantt chart
+     script already implements this styling; supply the computed phase
+     dates and it produces the PNG. Reference the resulting file as
+     roadmap.ganttChartImage; it is embedded above the milestone table
+     automatically.
 
   5. Roadmap Milestone Table (Phase 4):
      A table with one row per phase: phase name and dates, objective, key
@@ -485,45 +506,47 @@ Decorative-only visuals are not acceptable.
      designed page, not as plain text.
 
 Chart generation workflow:
-Before writing the docx JavaScript, generate all required charts using
-Python matplotlib. Save each chart as a PNG file in the working directory.
-Then in the docx JavaScript, use ImageRun to embed each PNG at the correct
-location. Set image width to 7 inches (6,400,800 EMUs) and height
-proportionally. Always verify the PNG file exists before embedding.
-Use this ImageRun pattern:
-
-  new ImageRun({
-    data: fs.readFileSync("chart_filename.png"),
-    transformation: { width: 600, height: 350 },
-    type: "png"
-  })
-
-Wrap each ImageRun in a Paragraph with CENTER alignment.
+Do not write matplotlib code. The bar/Gantt styling, the radar styling, and
+both chart titles are already implemented in two standardized chart
+scripts. Produce two small JSON files, one matching
+references/builders/schema/gantt-input.schema.json (the phase list with
+real computed start/end dates spanning the adjusted timeline from Phase 1,
+not a fixed placeholder range) and one matching
+references/builders/schema/radar-input.schema.json (the up to 8 most
+decision-relevant requirement labels and their scores from Phase 3), then
+invoke the two standardized chart scripts to produce chart_gantt.png and
+chart_radar.png. Reference those two file paths in the docx JSON's
+gapAnalysis.radarChartImage and roadmap.ganttChartImage fields. The exact
+invocation commands are given by the surface-specific instructions you are
+following.
 
 ---
 
 WORD DOCUMENT REQUIREMENTS:
-Produce the complete output as a .docx file using the docx npm library. The
-document must follow this exact page order and include every item listed.
-Do not reorder sections. Do not omit sections.
+Produce the complete output as a .docx file via the standardized builder
+described earlier in this document. The formatting rules below are already
+implemented by that builder and are listed here so you know exactly what
+the final document will contain, not as instructions for writing new
+formatting code. The document must follow this exact page order and
+include every item listed. Do not reorder sections. Do not omit sections.
 
 Page order:
   1.  Cover page with the person's name (if known from the resume), the
       ambition (adjusted form from Phase 1, with the original stated in
       smaller text beneath it), and the date
-  2.  Preface: three to four paragraphs addressed directly to the person,
-      explaining in plain language what this document is, how to read it
-      (start with the Reality Check, the roadmap is the operating manual,
-      the final page is what to return to for a quick reorientation), and
-      what it will and will not do for them (it will not guarantee the
-      outcome, it will give them a realistic, sequenced path and an honest
-      read on the odds)
+  2.  Preface: one short paragraph addressed directly to the person stating
+      what this document is, followed by a bulleted "how to read this"
+      list (start with the Reality Check, the roadmap is the operating
+      manual, the final page is what to return to for a quick
+      reorientation) and a bulleted list of what it will and will not do
+      for them (it will not guarantee the outcome, it will give them a
+      realistic, sequenced path and an honest read on the odds)
   3.  Reality Check with the Verdict Box
   4.  Gap Analysis with scoring table, Skill-Gap Radar Chart, and Gap
       Briefing blocks
   5.  Research Brief with the Research Brief Summary Table
   6.  The Roadmap with the Roadmap Timeline Chart and Roadmap Milestone
-      Table, followed by detailed phase-by-phase prose
+      Table, followed by the detailed phase-by-phase breakdown in bullets
   7.  Risk and Contingency Planning with the Risk Register Table and the
       Plan B
   8.  Accountability and Tracking

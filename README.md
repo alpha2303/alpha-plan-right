@@ -27,12 +27,25 @@ it will not build a plan on assumptions it never checked with you.
 Run this one command in your terminal (replace the URL with your own repo once published):
 
 ```bash
-mkdir -p ~/.claude/commands && \
+mkdir -p ~/.claude/commands/planright-lib && \
   curl -fsSL https://raw.githubusercontent.com/YOUR-USERNAME/plan-right/main/.claude/commands/planright.md \
     -o ~/.claude/commands/planright.md && \
   curl -fsSL https://raw.githubusercontent.com/YOUR-USERNAME/plan-right/main/references/master-prompt.md \
-    -o ~/.claude/commands/planright-prompt.md
+    -o ~/.claude/commands/planright-prompt.md && \
+  curl -fsSL https://raw.githubusercontent.com/YOUR-USERNAME/plan-right/main/references/builders/build_docx.mjs \
+    -o ~/.claude/commands/planright-lib/build_docx.mjs && \
+  curl -fsSL https://raw.githubusercontent.com/YOUR-USERNAME/plan-right/main/references/builders/chart_gantt.py \
+    -o ~/.claude/commands/planright-lib/chart_gantt.py && \
+  curl -fsSL https://raw.githubusercontent.com/YOUR-USERNAME/plan-right/main/references/builders/chart_radar.py \
+    -o ~/.claude/commands/planright-lib/chart_radar.py
 ```
+
+`planright.md` and `planright-prompt.md` are the content and reasoning; the
+three files in `planright-lib/` are the standardized, pre-built docx and
+chart generators — the agent fills in JSON content, it never writes new
+generation code. This also means [uv](https://docs.astral.sh/uv/) needs to
+be installed for the chart scripts (`pip`/`python3` are not required — `uv
+run --with` installs matplotlib/numpy on the fly).
 
 Restart Claude Code, then use it from any directory:
 
@@ -168,7 +181,7 @@ A single `.docx` file with:
 | Closing | An honest close — confidence grounded in preparation, not hype |
 | Roadmap at a Glance | One page. Dark navy. The whole plan at a glance for ongoing check-ins. |
 
-8 visual elements generated fresh for every run: a Reality Check verdict box, a color-coded gap scoring table, a skill-gap radar chart, a roadmap timeline (Gantt-style) chart scaled to your actual timeline, a milestone table, a risk register table, a research summary table, and the final reference card.
+8 visual elements, populated fresh with your data every run from a standardized, pre-built template (not regenerated code): a Reality Check verdict box, a color-coded gap scoring table, a skill-gap radar chart, a roadmap timeline (Gantt-style) chart scaled to your actual timeline, a milestone table, a risk register table, a research summary table, and the final reference card.
 
 **Estimated run time:** 15-25 minutes (plus the time you spend answering the clarifying questions).
 
@@ -202,17 +215,20 @@ closed.
 |---|---|---|---|
 | API key needed | No | No | Yes |
 | Node.js needed | No | No | 18+ |
-| Python needed | No | No | 3+ (auto-installed) |
+| [uv](https://docs.astral.sh/uv/) needed (for charts) | Yes | Yes | Yes |
 | Install step | 1 curl command | .skill file | none |
 
 ---
 
 ## For Maintainers — Publishing
 
+**Keep the prompt, schema, and builder trio in sync.** `references/master-prompt.md`'s VISUALS REQUIREMENTS and WORD DOCUMENT REQUIREMENTS sections, `references/builders/schema/*.json`, and `references/builders/{build_docx.mjs,chart_gantt.py,chart_radar.py}` describe the same contract three ways (prose, schema, implementation). Changing one without the others is how the prompt and the generated document drift apart. After any change to that contract, run `node references/builders/validate.mjs` before committing — see [CONTRIBUTING.md](./CONTRIBUTING.md).
+
 **Update the slash command (Claude Code users):**
 ```bash
-# After editing .claude/commands/planright.md or references/master-prompt.md:
-git add .claude/commands/planright.md references/master-prompt.md
+# After editing .claude/commands/planright.md, references/master-prompt.md,
+# or references/builders/:
+git add .claude/commands/planright.md references/master-prompt.md references/builders/
 git commit -m "feat: update planright slash command"
 git push
 # Users re-run the install curl to get the update

@@ -36,5 +36,5 @@ If you tested PlanRight across multiple ambition types, share what you observed 
 
 - Keep the change focused. One phase addition or modification per PR.
 - Explain the failure case that motivated the change.
-- If you added a new visual requirement, verify that the docx generation logic supports it with the existing npm `docx` library and Python matplotlib toolchain.
+- If you change `references/master-prompt.md`'s VISUALS REQUIREMENTS or WORD DOCUMENT REQUIREMENTS sections, or `SKILL.md`'s Step 4/5, also update the corresponding schema in `references/builders/schema/`, the matching fixture in `references/builders/fixtures/`, and run `node references/builders/validate.mjs` before submitting — the prompt describes the same contract that `references/builders/` implements, and they must not drift apart.
 - Test your change against at least one real resume/ambition/timeline combination before submitting.

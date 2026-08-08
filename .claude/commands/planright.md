@@ -17,8 +17,7 @@ it directly before continuing.
 If a file is attached to this message, read it. Claude reads PDFs natively. For DOCX:
 
 ```bash
-pip install python-docx --break-system-packages -q 2>/dev/null
-python3 -c "
+uv run --with python-docx python -c "
 import docx, sys
 doc = docx.Document(sys.argv[1])
 print('\n'.join(p.text for p in doc.paragraphs if p.text.strip()))
@@ -72,6 +71,34 @@ COMPLETE
 
 Follow every phase in the master prompt in sequence, including the
 mandatory live web research. Do not skip or abbreviate any phase.
+
+## Step 4b — Use the standardized builder (do not write new docx/chart code)
+
+The navy/gold styling, page layout, table formats, and chart styling
+described in the master prompt are already implemented in three
+standardized scripts installed alongside this command:
+
+```
+~/.claude/commands/planright-lib/build_docx.mjs
+~/.claude/commands/planright-lib/chart_gantt.py
+~/.claude/commands/planright-lib/chart_radar.py
+```
+
+Follow the master prompt's VISUALS REQUIREMENTS and WORD DOCUMENT
+REQUIREMENTS sections to build the JSON data described there — the shape
+is fully specified by those sections' prose (schema files are not fetched
+by this install path; infer the JSON shape from the section descriptions
+rather than asking the user for a schema file). Then run:
+
+```bash
+cd $(mktemp -d)
+uv run --with matplotlib ~/.claude/commands/planright-lib/chart_gantt.py gantt.json chart_gantt.png
+uv run --with matplotlib --with numpy ~/.claude/commands/planright-lib/chart_radar.py radar.json chart_radar.png
+node ~/.claude/commands/planright-lib/build_docx.mjs docx_input.json roadmap.docx
+```
+
+Do not write new docx-generation or chart-generation code — write only the
+three JSON files above.
 
 ## Step 5 — Deliver
 

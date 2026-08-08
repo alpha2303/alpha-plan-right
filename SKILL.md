@@ -19,6 +19,13 @@ description: >
 
 # PlanRight — Realistic Roadmap Builder
 
+> **Packaging note for maintainers:** this skill's docx/chart generation
+> depends on `references/builders/` (the standardized builder and chart
+> scripts plus their JSON schemas), not just `references/master-prompt.md`.
+> Whatever process packages this skill into a `.skill` file must include the
+> entire `references/` tree, including the `builders/` subfolder, or Step 5
+> below will have nothing to invoke.
+
 ## Invocation
 
 Users trigger this skill with a slash command. Three supported input modes:
@@ -54,8 +61,7 @@ If the user attached a file, read it. Claude can read PDF files natively.
 For DOCX files, use the bash tool to extract text:
 
 ```bash
-pip install python-docx --break-system-packages -q
-python3 -c "
+uv run --with python-docx python -c "
 import docx, sys
 doc = docx.Document(sys.argv[1])
 print('\n'.join(p.text for p in doc.paragraphs if p.text.strip()))
@@ -144,35 +150,43 @@ A single .docx file in this exact page order:
 9. Closing paragraph addressed directly to the person
 10. Roadmap at a Glance — final page, one page only, dark navy design
 
+This must match `references/master-prompt.md`'s WORD DOCUMENT REQUIREMENTS
+page order exactly; if you edit one, edit both.
+
 8 mandatory visual elements — reality check verdict box, color-coded gap
 scoring table, skill-gap radar chart, roadmap timeline (Gantt-style) chart,
 milestone table, risk register table, research summary table, and the final
-reference card. Generate all charts with Python matplotlib before assembling
-the docx.
+reference card. These are already implemented by the standardized builder
+and chart scripts in `references/builders/` — produce the JSON data
+described in `references/master-prompt.md`'s VISUALS REQUIREMENTS section,
+then run the standardized scripts per Step 5. Do not write new
+docx-generation or chart-generation code.
 
-Document spec: docx npm library, navy (#1F3864) and gold (#C9A84C), Arial
-11pt, US Letter, 1-inch margins, running headers.
+Document spec: navy (#1F3864) and gold (#C9A84C), Arial 11pt, US Letter,
+1-inch margins, running headers — all implemented by the standardized
+builder.
 
 ---
 
 ## Step 5: Build Workflow
 
-1. pip install matplotlib --break-system-packages
-2. npm install docx  (in working directory)
-3. Write and run each Python chart script, verify PNGs exist
-4. Write and run the Node.js docx builder embedding PNGs via ImageRun
-5. Verify .docx was created — debug and rerun if errors
+1. Write `gantt_input.json` and `radar_input.json` matching
+   `references/builders/schema/{gantt,radar}-input.schema.json`
+2. Run:
+   ```bash
+   uv run --with matplotlib references/builders/chart_gantt.py gantt_input.json chart_gantt.png
+   uv run --with matplotlib --with numpy references/builders/chart_radar.py radar_input.json chart_radar.png
+   ```
+3. Write `docx_input.json` matching
+   `references/builders/schema/docx-input.schema.json`, referencing the two
+   PNG paths above in its `gapAnalysis.radarChartImage` /
+   `roadmap.ganttChartImage` fields
+4. Run: `node references/builders/build_docx.mjs docx_input.json <output>.docx`
+5. Verify the .docx was created — debug the JSON and rerun if the script errors
 6. Save to outputs folder and share with user
 
-ImageRun pattern:
-```js
-new ImageRun({
-  data: fs.readFileSync("chart.png"),
-  transformation: { width: 600, height: 350 },
-  type: "png"
-})
-```
-Wrap each ImageRun in a Paragraph with CENTER alignment.
+This must match `references/master-prompt.md`'s WORD DOCUMENT REQUIREMENTS
+page order exactly; if you edit one, edit both.
 
 ---
 
@@ -186,6 +200,9 @@ Wrap each ImageRun in a Paragraph with CENTER alignment.
 - Specific to this person and this ambition. If a sentence could appear in
   any generic "how to achieve your goals" article, rewrite it until it could
   only appear in this one.
-- Prose over bullets except where tables serve the reader better.
+- Bullets over prose by default, for scannability. Reserve flowing
+  paragraphs for the verdict framing, the Preface opener, and the Closing;
+  everywhere else (research findings, gap assessments, phase detail) use
+  short, labeled bullets instead of meaty paragraphs.
 - No em dashes. Commas, colons, or periods only.
 - Navy (#1F3864) and gold (#C9A84C) throughout. Arial, 11pt, US Letter.
