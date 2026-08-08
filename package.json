@@ -1,0 +1,38 @@
+{
+  "name": "planright",
+  "version": "1.0.0",
+  "description": "Realistic, research-grounded roadmap generator. /planright with your resume, ambition, and timeline.",
+  "bin": {
+    "planright": "bin/planright.js"
+  },
+  "main": "./lib/runner.js",
+  "type": "module",
+  "files": [
+    "bin/",
+    "lib/",
+    "references/",
+    "SKILL.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0"
+  },
+  "keywords": [
+    "claude",
+    "career",
+    "roadmap",
+    "planning",
+    "ai",
+    "goal-setting",
+    "skill"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR-USERNAME/plan-right.git"
+  },
+  "homepage": "https://github.com/YOUR-USERNAME/plan-right#readme"
+}
