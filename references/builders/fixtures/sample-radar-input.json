@@ -1,0 +1,11 @@
+{
+  "labels": [
+    "SQL & Data Modeling",
+    "Pipeline Orchestration\n(Airflow/Dagster)",
+    "Cloud Data Warehouse\n(Snowflake/BigQuery)",
+    "Data Quality\n& Testing",
+    "Cloud Deployment\n& Infra",
+    "Portfolio Visibility\n& Narrative"
+  ],
+  "scores": [8, 3, 6, 3, 9, 4]
+}

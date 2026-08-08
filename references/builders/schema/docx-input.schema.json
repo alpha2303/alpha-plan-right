@@ -1,0 +1,262 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PlanRight docx builder input",
+  "description": "Content contract for references/builders/build_docx.mjs. All navy/gold styling, page layout, table formatting, and the fixed 10-page assembly order are implemented by the builder itself — this schema covers only the per-run content. Score-based table coloring (Gap Analysis) and risk-row highlighting (Risk Register) are computed by the builder from plain fields, not supplied here.",
+  "type": "object",
+  "required": [
+    "person", "cover", "preface", "realityCheck", "gapAnalysis",
+    "researchBrief", "roadmap", "risk", "accountability", "closing", "glance"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "leadBullet": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "lead": { "type": "string", "description": "Bold lead-in phrase, omit or empty for a plain bullet." },
+        "text": { "type": "string" }
+      }
+    },
+    "labelDetail": {
+      "type": "object",
+      "required": ["label", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string" },
+        "detail": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "person": { "type": "string", "description": "Used in the running header and cover page." },
+    "runningHeaderText": {
+      "type": "string",
+      "description": "Optional. Defaults to \"{person} | {cover.adjustedAmbitionLong}\" if omitted."
+    },
+    "quickMode": {
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the cover page \"Quick Plan Edition\" when true. Content trimming per quick-mode rules is the agent's responsibility before it builds this JSON."
+    },
+    "cover": {
+      "type": "object",
+      "required": ["originalAmbition", "adjustedAmbitionLong", "dateText"],
+      "additionalProperties": false,
+      "properties": {
+        "originalAmbition": { "type": "string" },
+        "adjustedAmbitionLong": { "type": "string" },
+        "dateText": { "type": "string" }
+      }
+    },
+    "preface": {
+      "type": "object",
+      "required": ["intro", "howToRead", "willWont"],
+      "additionalProperties": false,
+      "properties": {
+        "intro": { "type": "string", "description": "One short paragraph." },
+        "howToRead": {
+          "type": "array", "items": { "$ref": "#/definitions/leadBullet" },
+          "description": "Typically 3 bullets: start with Reality Check, roadmap is the operating manual, final page is the reorientation tool."
+        },
+        "willWont": {
+          "type": "array", "items": { "$ref": "#/definitions/leadBullet" },
+          "description": "Typically 2 bullets: \"It will not\" / \"It will\"."
+        }
+      }
+    },
+    "realityCheck": {
+      "type": "object",
+      "required": ["verdict", "adjustedTimeline", "adjustedAmbitionShort", "framingParagraph", "evidence", "winningParagraph"],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "Realistic as stated",
+            "Realistic with an adjusted timeline",
+            "Realistic with an adjusted scope",
+            "Not realistic as framed"
+          ]
+        },
+        "adjustedTimeline": { "type": "string" },
+        "adjustedAmbitionShort": { "type": "string" },
+        "framingParagraph": { "type": "string", "description": "One or two prose sentences stating the verdict and its immediate implication." },
+        "evidence": { "type": "array", "items": { "$ref": "#/definitions/leadBullet" } },
+        "winningParagraph": { "type": "string", "description": "One paragraph: what winning looks like under this verdict." }
+      }
+    },
+    "gapAnalysis": {
+      "type": "object",
+      "required": ["intro", "rows", "radarChartImage", "briefings", "overallVerdict"],
+      "additionalProperties": false,
+      "properties": {
+        "intro": { "type": "string" },
+        "rows": {
+          "type": "array",
+          "description": "One row per requirement. Score color band (>=8 green, 5-7 amber, <5 red) is computed by the builder.",
+          "items": {
+            "type": "object",
+            "required": ["requirement", "assessment", "score"],
+            "additionalProperties": false,
+            "properties": {
+              "requirement": { "type": "string" },
+              "assessment": { "type": "string" },
+              "score": { "type": "integer", "minimum": 1, "maximum": 10 }
+            }
+          }
+        },
+        "radarChartImage": { "type": "string", "description": "Path to the PNG produced by chart_radar.py." },
+        "briefings": {
+          "type": "array",
+          "description": "One Gap Briefing block per row scored 7 or below.",
+          "items": {
+            "type": "object",
+            "required": ["title", "blunt", "closingSteps", "fallback"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string" },
+              "blunt": { "type": "string" },
+              "closingSteps": { "type": "array", "items": { "type": "string" }, "description": "Numbered, sequenced steps with time estimates." },
+              "fallback": { "type": "string" }
+            }
+          }
+        },
+        "overallVerdict": { "type": "string" }
+      }
+    },
+    "researchBrief": {
+      "type": "object",
+      "required": ["intro", "summaryRows", "sections"],
+      "additionalProperties": false,
+      "properties": {
+        "intro": { "type": "string" },
+        "summaryRows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["fact", "detail", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "fact": { "type": "string" },
+              "detail": { "type": "string" },
+              "source": { "type": "string" }
+            }
+          }
+        },
+        "sections": {
+          "type": "array",
+          "description": "Typically 4: The Typical Path, Market and Demand Context, Skill and Credential Requirements, Common Failure Points.",
+          "items": {
+            "type": "object",
+            "required": ["heading", "bullets"],
+            "additionalProperties": false,
+            "properties": {
+              "heading": { "type": "string" },
+              "bullets": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "roadmap": {
+      "type": "object",
+      "required": ["ganttChartImage", "milestoneRows", "phases", "sequencingLogic"],
+      "additionalProperties": false,
+      "properties": {
+        "ganttChartImage": { "type": "string", "description": "Path to the PNG produced by chart_gantt.py." },
+        "milestoneRows": {
+          "type": "array",
+          "description": "One row per phase, same count and order as phases[].",
+          "items": {
+            "type": "object",
+            "required": ["phaseAndDates", "objective", "keyActivities", "checkpoint", "weeklyTime"],
+            "additionalProperties": false,
+            "properties": {
+              "phaseAndDates": { "type": "string" },
+              "objective": { "type": "string" },
+              "keyActivities": { "type": "string", "description": "Condensed to one line." },
+              "checkpoint": { "type": "string" },
+              "weeklyTime": { "type": "string" }
+            }
+          }
+        },
+        "phases": {
+          "type": "array",
+          "description": "Count scales with timeline length per the master prompt's Phase 4 scaling rule; no fixed count.",
+          "items": {
+            "type": "object",
+            "required": ["title", "objective", "actions", "weekly", "checkpoints", "correction"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string" },
+              "objective": { "type": "string" },
+              "actions": { "type": "array", "items": { "type": "string" }, "description": "5-8 concrete action items." },
+              "weekly": { "type": "string" },
+              "checkpoints": { "type": "array", "items": { "type": "string" } },
+              "correction": { "type": "string" }
+            }
+          }
+        },
+        "sequencingLogic": { "type": "string", "description": "Short paragraph on why phases are ordered this way." }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": ["rows", "priorityNote", "planB"],
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "type": "array",
+          "description": "Typically 3-5 risks.",
+          "items": {
+            "type": "object",
+            "required": ["risk", "category", "warningSign", "mitigation", "priority"],
+            "additionalProperties": false,
+            "properties": {
+              "risk": { "type": "string" },
+              "category": { "type": "string", "enum": ["Market", "Execution", "Personal"] },
+              "warningSign": { "type": "string" },
+              "mitigation": { "type": "string" },
+              "priority": { "type": "boolean", "description": "True on the single highest-priority row to gold-border; false elsewhere." }
+            }
+          }
+        },
+        "priorityNote": { "type": "string", "description": "One sentence naming the priority row and why." },
+        "planB": { "type": "string" }
+      }
+    },
+    "accountability": {
+      "type": "object",
+      "required": ["checkInCadence", "metricsPerPhase", "trackingStructure", "checkInActions"],
+      "additionalProperties": false,
+      "properties": {
+        "checkInCadence": { "type": "array", "items": { "$ref": "#/definitions/leadBullet" } },
+        "metricsPerPhase": { "type": "array", "items": { "$ref": "#/definitions/leadBullet" } },
+        "trackingStructure": { "type": "array", "items": { "$ref": "#/definitions/leadBullet" } },
+        "checkInActions": { "type": "array", "items": { "$ref": "#/definitions/leadBullet" } }
+      }
+    },
+    "closing": { "type": "string", "description": "One closing paragraph addressed directly to the person." },
+    "glance": {
+      "type": "object",
+      "required": ["verdictLine", "phases", "topRisks", "thisWeek"],
+      "additionalProperties": false,
+      "properties": {
+        "verdictLine": { "type": "string" },
+        "phases": {
+          "type": "array",
+          "description": "One entry per roadmap phase, same count as roadmap.phases.",
+          "items": { "$ref": "#/definitions/labelDetail" }
+        },
+        "topRisks": {
+          "type": "array",
+          "description": "Exactly 2.",
+          "minItems": 2, "maxItems": 2,
+          "items": { "$ref": "#/definitions/labelDetail" }
+        },
+        "thisWeek": { "type": "string", "description": "The single most important action to take this week." }
+      }
+    }
+  }
+}

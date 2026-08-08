@@ -7,6 +7,9 @@
   },
   "main": "./lib/runner.js",
   "type": "module",
+  "scripts": {
+    "validate:builders": "node references/builders/validate.mjs"
+  },
   "files": [
     "bin/",
     "lib/",
@@ -18,7 +21,8 @@
     "node": ">=18.0.0"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.24.0"
+    "@anthropic-ai/sdk": "^0.24.0",
+    "docx": "^9.7.1"
   },
   "keywords": [
     "claude",

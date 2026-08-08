@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PlanRight radar chart input",
+  "description": "Content contract for references/builders/chart_radar.py. Gold line, navy fill, fixed 0-10 axis with gridlines at 2/4/6/8/10, and the \"Current Position vs. Requirements\" title are fixed in the script — not supplied here.",
+  "type": "object",
+  "required": ["labels", "scores"],
+  "additionalProperties": false,
+  "properties": {
+    "labels": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "description": "Requirement names. If more than 8 requirements exist in the Gap Analysis, chart only the 8 most decision-relevant.",
+      "items": { "type": "string" }
+    },
+    "scores": {
+      "type": "array",
+      "description": "Same length and order as labels.",
+      "items": { "type": "integer", "minimum": 1, "maximum": 10 }
+    }
+  }
+}

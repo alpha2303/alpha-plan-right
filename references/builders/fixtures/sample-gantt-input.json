@@ -1,0 +1,11 @@
+{
+  "windowLabel": "Feb 2, 2026 -> Aug 2, 2026 (6-month window)",
+  "rangeStart": "2026-01-30",
+  "rangeEnd": "2026-08-06",
+  "phases": [
+    { "name": "Phase 1: Foundations & Warehouse Basics", "start": "2026-02-02", "end": "2026-03-15" },
+    { "name": "Phase 2: Pipeline Orchestration Deep Dive", "start": "2026-03-16", "end": "2026-04-26" },
+    { "name": "Phase 3: Testing, Observability & Hardening", "start": "2026-04-27", "end": "2026-06-07" },
+    { "name": "Phase 4: Portfolio & Narrative", "start": "2026-06-08", "end": "2026-08-02" }
+  ]
+}

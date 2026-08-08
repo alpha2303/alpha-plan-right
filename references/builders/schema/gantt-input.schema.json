@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PlanRight gantt chart input",
+  "description": "Content contract for references/builders/chart_gantt.py. Colors (navy/gold/accent cycling), bar styling, the weekly x-axis tick cadence, and the \"The Roadmap\" title are fixed in the script — not supplied here.",
+  "type": "object",
+  "required": ["windowLabel", "rangeStart", "rangeEnd", "phases"],
+  "additionalProperties": false,
+  "properties": {
+    "windowLabel": {
+      "type": "string",
+      "description": "X-axis label, e.g. \"Aug 8, 2026 -> Nov 6, 2026 (90-day window)\"."
+    },
+    "rangeStart": { "type": "string", "format": "date", "description": "Chart x-axis lower bound, a few days before the first phase start." },
+    "rangeEnd": { "type": "string", "format": "date", "description": "Chart x-axis upper bound, a few days after the last phase end." },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Must span the actual adjusted timeline from Phase 1, computed per run, not a fixed placeholder range. Same phases and order as the docx input's roadmap.phases.",
+      "items": {
+        "type": "object",
+        "required": ["name", "start", "end"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "start": { "type": "string", "format": "date" },
+          "end": { "type": "string", "format": "date" }
+        }
+      }
+    }
+  }
+}

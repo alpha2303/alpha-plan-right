@@ -1,0 +1,235 @@
+{
+  "person": "Jordan Rivera",
+  "quickMode": false,
+  "cover": {
+    "originalAmbition": "Become a Senior Data Engineer within 6 months",
+    "adjustedAmbitionLong": "Build core data-pipeline and cloud-warehouse skills, orchestration experience, and turn two existing projects into a documented, interview-ready portfolio",
+    "dateText": "February 2, 2026"
+  },
+  "preface": {
+    "intro": "This document is a research-grounded roadmap built for you, Jordan, using your resume, your stated ambition, and the constraints you confirmed: roughly 10 hours a week outside your current role, a modest monthly budget, and a self-imposed 6-month window aimed at skills and portfolio, not an active job search.",
+    "howToRead": [
+      { "lead": "Start with the Reality Check", "text": "it is the verdict on whether your ambition and timeline are realistic, and everything after it is built on that verdict." },
+      { "lead": "The Roadmap is the operating manual", "text": "the phase-by-phase breakdown, action items, and checkpoints are what you execute week to week." },
+      { "lead": "The final page is your reorientation tool", "text": "\"Roadmap at a Glance\" is built for a two-minute read whenever you need to remember where you are." }
+    ],
+    "willWont": [
+      { "lead": "It will not", "text": "guarantee that you land a specific title or offer by month six." },
+      { "lead": "It will", "text": "give you a realistic, sequenced path grounded in your actual starting point and current market data." }
+    ]
+  },
+  "realityCheck": {
+    "verdict": "Realistic with an adjusted scope",
+    "adjustedTimeline": "February 2, 2026 -> August 2, 2026 (6 months, same length, narrowed scope)",
+    "adjustedAmbitionShort": "Core pipeline-orchestration and warehouse skills plus a two-project portfolio",
+    "framingParagraph": "The 6-month window itself is fine. What doesn't fit inside it is the full current job-posting skill list for this title. The narrower version, built on the tools you're actually missing, is realistic at 10 hours a week.",
+    "evidence": [
+      { "lead": "The market is real", "text": "data-engineering job postings consistently name a named orchestration tool, a cloud warehouse, and a testing framework as baseline requirements, not nice-to-haves." },
+      { "lead": "The full skill list is a longer arc than 6 months", "text": "structured roadmap guides put full-depth mastery of the current tool list at 6 to 9 months for someone without prior pipeline experience." },
+      { "lead": "You are not starting from zero", "text": "your resume already shows two self-directed projects with real SQL and cloud-deployment work, well past the starting point most 6-month guides assume." }
+    ],
+    "winningParagraph": "Under this verdict, winning by August 2, 2026 means your two strongest projects run on a real orchestration tool, load into a real cloud warehouse, and are instrumented with basic data-quality tests, and are documented well enough that a stranger could evaluate your data-engineering competence from them in under ten minutes."
+  },
+  "gapAnalysis": {
+    "intro": "Your background and constraints, mapped against what the Research Brief shows is actually required to close the gap to the adjusted ambition above.",
+    "rows": [
+      { "requirement": "SQL & Data Modeling", "assessment": "Strength — both existing projects show clean schema design and non-trivial query work.", "score": 8 },
+      { "requirement": "Pipeline Orchestration (Airflow/Dagster)", "assessment": "Gap — all existing pipelines run on cron scripts, not a named orchestration tool.", "score": 3 },
+      { "requirement": "Cloud Data Warehouse (Snowflake/BigQuery)", "assessment": "Partial — data currently lands in plain PostgreSQL, not a columnar cloud warehouse.", "score": 6 },
+      { "requirement": "Data Quality & Testing", "assessment": "Gap — no automated data-quality checks anywhere in the project history.", "score": 3 },
+      { "requirement": "Cloud Deployment & Infra", "assessment": "Strength — two years of production AWS experience already in place.", "score": 9 },
+      { "requirement": "Portfolio Visibility & Narrative", "assessment": "Gap — neither project has a public write-up or architecture diagram.", "score": 4 }
+    ],
+    "radarChartImage": "chart_radar.png",
+    "briefings": [
+      {
+        "title": "Gap Briefing: Pipeline Orchestration (Airflow/Dagster) — Score 3",
+        "blunt": "You have built pipelines by hand with cron and shell scripts, which proves you understand the underlying steps, but you have never shipped anything in a named orchestration tool, and interviewers will ask about it directly.",
+        "closingSteps": [
+          "1. (Week 1-2, ~4 hrs) Complete an introductory Airflow or Dagster course and rebuild one existing cron pipeline as a DAG.",
+          "2. (Week 2-3, ~5 hrs) Add retries, alerting, and a schedule to the rebuilt DAG so it behaves like a production pipeline, not a demo.",
+          "3. (Week 3-4, ~3 hrs) Read two production case studies on backfills and idempotency and note how they differ from the cron approach."
+        ],
+        "fallback": "If full orchestration fluency doesn't land, walking an interviewer through the hand-rolled cron pipeline and naming precisely what a scheduler would add is a legitimate answer, not an excuse."
+      },
+      {
+        "title": "Gap Briefing: Cloud Data Warehouse (Snowflake/BigQuery) — Score 6",
+        "blunt": "Your data pipeline works, but \"stored in PostgreSQL\" is not the same claim as \"loads into a cloud data warehouse,\" and that phrase is what current postings ask for.",
+        "closingSteps": [
+          "1. (Week 5, ~3 hrs) Stand up a free-tier BigQuery or Snowflake project and load one existing dataset into it.",
+          "2. (Week 5-6, ~4 hrs) Rewrite the heaviest existing query against the warehouse and document the performance difference."
+        ],
+        "fallback": "A single documented warehouse migration, even for one dataset, is enough to change \"no warehouse experience\" to \"has shipped to a cloud warehouse.\""
+      },
+      {
+        "title": "Gap Briefing: Data Quality & Testing — Score 3",
+        "blunt": "Right now, if a pipeline silently produced wrong data, there would be no systematic way to catch it before someone downstream noticed.",
+        "closingSteps": [
+          "1. (Week 9, ~4 hrs) Add a data-testing framework (e.g. Great Expectations or dbt tests) to one pipeline.",
+          "2. (Week 9-10, ~3 hrs) Write 10-15 assertions covering the most failure-prone transformation steps."
+        ],
+        "fallback": "A small, working test suite on one pipeline demonstrates the data-quality instinct interviewers screen for, even without full coverage."
+      },
+      {
+        "title": "Gap Briefing: Portfolio Visibility & Narrative — Score 4",
+        "blunt": "Your two most relevant projects are currently invisible to anyone but you.",
+        "closingSteps": [
+          "1. (Week 21, ~4 hrs) Write a technical case study covering architecture, the orchestration and testing work added during this plan, and one before/after metric.",
+          "2. (Week 22, ~2 hrs) Publish it and link it from an updated resume/LinkedIn."
+        ],
+        "fallback": "If time runs short, prioritize one complete case study over two partial ones."
+      }
+    ],
+    "overallVerdict": "This is a workable position that needs real effort. Two of six requirements already score 8 or above, and none of the four remaining gaps are fundamentals problems; each is \"add a named tool on top of a working system already built.\" The core roadmap phases can start immediately."
+  },
+  "researchBrief": {
+    "intro": "The live research behind the Reality Check verdict and the Gap Analysis, expanded with sourcing.",
+    "summaryRows": [
+      { "fact": "Typical time-to-production-competence", "detail": "6-9 months for a full, structured learning arc for someone without prior orchestration or warehouse experience.", "source": "example industry roadmap guides" },
+      { "fact": "Orchestration tool prevalence", "detail": "A named orchestration tool (Airflow, Dagster, or similar) appears in the large majority of current data-engineering postings.", "source": "example job-posting analysis" },
+      { "fact": "Warehouse expectation", "detail": "Cloud warehouse experience (Snowflake/BigQuery/Redshift) is now assumed baseline, not a differentiator.", "source": "example job-posting analysis" }
+    ],
+    "sections": [
+      { "heading": "The Typical Path", "bullets": [
+        "For an engineer with existing SQL and cloud fundamentals, orchestration concepts are typically a one-to-two week ramp, with the real time sink being individual pipeline migrations.",
+        "A structured 6-9 month roadmap is the commonly cited median path for a general engineering background moving into data-engineering-specific tooling."
+      ]},
+      { "heading": "Market and Demand Context", "bullets": [
+        "Data engineering remains a consistently in-demand title across company sizes, with the highest concentration of postings at mid-size and larger companies running their own data platforms.",
+        "The tooling layer is consolidating around a small set of orchestration and warehouse products rather than fragmenting further."
+      ]},
+      { "heading": "Skill and Credential Requirements", "bullets": [
+        "No dominant gatekeeping certification exists for this title; hiring signal comes overwhelmingly from demonstrated, documented pipeline work.",
+        "A formal data-engineering degree is not required; hiring managers consistently favor shipped, documented projects over credentials alone."
+      ]},
+      { "heading": "Common Failure Points", "bullets": [
+        "The most common early mistake is treating a one-off script as a pipeline; a real pipeline is scheduled, monitored, and recoverable from partial failure.",
+        "Pipelines fail silently more often than loudly, which is exactly why the data-quality gap identified above is not optional polish."
+      ]}
+    ]
+  },
+  "roadmap": {
+    "ganttChartImage": "chart_gantt.png",
+    "milestoneRows": [
+      { "phaseAndDates": "1: Foundations & Warehouse Basics\nFeb 2 - Mar 15", "objective": "Demonstrate why a cloud warehouse changes what the existing PostgreSQL pipeline can do.", "keyActivities": "Warehouse course; migrate one dataset to BigQuery/Snowflake", "checkpoint": "One dataset live in the warehouse with a documented before/after", "weeklyTime": "8-10 hrs/wk" },
+      { "phaseAndDates": "2: Pipeline Orchestration Deep Dive\nMar 16 - Apr 26", "objective": "Have one pipeline running end-to-end on a named orchestration tool.", "keyActivities": "Airflow/Dagster course; rebuild cron pipeline as a DAG; add retries/alerting", "checkpoint": "DAG runs on schedule with working retry/alert behavior", "weeklyTime": "10-12 hrs/wk" },
+      { "phaseAndDates": "3: Testing, Observability & Hardening\nApr 27 - Jun 7", "objective": "Show a working data-quality test suite on a real pipeline.", "keyActivities": "Add Great Expectations/dbt tests; write 10-15 assertions; add basic monitoring", "checkpoint": "Test suite runs in CI and catches a seeded bad-data case", "weeklyTime": "10-12 hrs/wk" },
+      { "phaseAndDates": "4: Portfolio & Narrative\nJun 8 - Aug 2", "objective": "Make the work visible to a stranger in under ten minutes.", "keyActivities": "Write case study; publish; refresh resume/LinkedIn; one mock technical conversation", "checkpoint": "Case study public and linked; one mock walkthrough completed", "weeklyTime": "6-8 hrs/wk" }
+    ],
+    "phases": [
+      {
+        "title": "Phase 1: Foundations & Warehouse Basics (Feb 2 - Mar 15)",
+        "objective": "Be able to explain, and show working code for, why a cloud data warehouse changes what the existing PostgreSQL-based pipeline can do.",
+        "actions": [
+          "Complete an introductory Snowflake or BigQuery course.",
+          "Stand up a free-tier warehouse project and migrate one existing dataset into it.",
+          "Rewrite the heaviest existing query against the warehouse and document the performance difference.",
+          "Read two production case studies on warehouse schema design.",
+          "Block recurring weekly calendar time so the schedule survives a variable day-job workload."
+        ],
+        "weekly": "8-10 hrs/week (lighter start; ramp-up is reading-heavy, not building-heavy).",
+        "checkpoints": [
+          "Warehouse course completed.",
+          "One dataset is live in the warehouse with a documented before/after query comparison."
+        ],
+        "correction": "If the migration isn't done by week 6, do not extend Phase 1. Carry it into Phase 2 as its first task."
+      },
+      {
+        "title": "Phase 2: Pipeline Orchestration Deep Dive (Mar 16 - Apr 26)",
+        "objective": "Have one pipeline running end-to-end on a named orchestration tool, with a rehearsed answer for why it beats a cron script.",
+        "actions": [
+          "Complete an introductory Airflow or Dagster course.",
+          "Rebuild the existing cron-based pipeline as a DAG.",
+          "Add retries, alerting, and a real schedule to the DAG.",
+          "Write a short technical note comparing the DAG to the original cron approach.",
+          "Join one active data-engineering community and read a week of real production threads."
+        ],
+        "weekly": "10-12 hrs/week (build-heavy phase).",
+        "checkpoints": [
+          "DAG runs on schedule in a dev environment.",
+          "Retry and alert behavior is demonstrably working, not just configured."
+        ],
+        "correction": "If behind at the midpoint, drop the community-reading task first; the DAG rebuild is load-bearing for every later phase."
+      },
+      {
+        "title": "Phase 3: Testing, Observability & Hardening (Apr 27 - Jun 7)",
+        "objective": "Be able to show a real, working data-quality test suite on a real pipeline, not just describe the concept.",
+        "actions": [
+          "Add a data-testing framework (Great Expectations or dbt tests) to the DAG-based pipeline.",
+          "Write 10-15 assertions covering the most failure-prone transformation steps.",
+          "Seed one intentionally bad record and confirm the test suite catches it.",
+          "Add basic monitoring/alerting on pipeline failures."
+        ],
+        "weekly": "10-12 hrs/week (the densest phase).",
+        "checkpoints": [
+          "Test suite runs automatically and catches the seeded bad-data case.",
+          "At least one real alert has fired and been resolved."
+        ],
+        "correction": "If both testing and monitoring can't land by the deadline, ship testing first; it's the higher-signal, harder-to-fake gap."
+      },
+      {
+        "title": "Phase 4: Portfolio & Narrative (Jun 8 - Aug 2)",
+        "objective": "Anyone who lands on your GitHub can tell, within two minutes, that you can build a real, tested, orchestrated data pipeline.",
+        "actions": [
+          "Write a technical case study: architecture, before/after metrics, design decisions.",
+          "Publish the case study and link it from an updated resume/LinkedIn.",
+          "Do one mock technical conversation walking through the pipeline end-to-end.",
+          "Write a one-page \"what's next\" note on remaining gaps."
+        ],
+        "weekly": "6-8 hrs/week (deliberately lighter close-out phase).",
+        "checkpoints": [
+          "Case study is live, public, and linked.",
+          "One mock technical walkthrough completed."
+        ],
+        "correction": "If a mock conversation surfaces a real hole, write it down as the top priority for whatever comes next rather than trying to patch it in the final days."
+      }
+    ],
+    "sequencingLogic": "The order is fundamentals-before-narrative. Warehouse and orchestration work (Phases 1-2) has to exist before it can be tested and hardened (Phase 3), which has to exist before it can be published (Phase 4). Publishing a case study about tools that don't exist yet in the code would be the exact failure mode the research flagged, applied to a resume instead of a pipeline's output."
+  },
+  "risk": {
+    "rows": [
+      { "risk": "Orchestration tooling churn makes the specific syntax learned partially obsolete before it's used.", "category": "Market", "warningSign": "A major tooling consolidation announcement during Phase 2.", "mitigation": "The plan already front-loads concepts (DAGs, retries, scheduling) over syntax, which transfer even if the specific API doesn't.", "priority": false },
+      { "risk": "Day-job workload spikes eat into weekly study hours for one or more weeks.", "category": "Execution", "warningSign": "Any week logging under 6 hours by the Phase 1-2 boundary.", "mitigation": "Because the 6-month window is self-imposed and flexible, slide the phase boundary by the hours lost and compress Phase 4's slack first.", "priority": true },
+      { "risk": "Without an active job search, motivation quietly erodes around the midpoint.", "category": "Personal", "warningSign": "Two consecutive weeks under 6 hours with no external cause by early Phase 3.", "mitigation": "Pull one mock technical conversation forward to the Phase 2-3 boundary instead of only at the end.", "priority": false }
+    ],
+    "priorityNote": "day-job workload spikes eating into study hours (gold-bordered row above). It is the most likely risk to quietly derail the plan without an obvious external trigger.",
+    "planB": "If, despite good execution, the 6 months end with real but partial progress, the honest fallback is that a hardened, tested, orchestrated pipeline built on existing cloud strength is already ahead of where most people attempting this transition are after 6 months. The credible Plan B is not \"start over,\" it is \"the roadmap becomes a 9-month plan instead of a 6-month one,\" with the same phase order."
+  },
+  "accountability": {
+    "checkInCadence": [
+      { "lead": "Weekly (15 minutes)", "text": "log actual hours spent against the target and mark the current phase's action items done, in-progress, or blocked." },
+      { "lead": "Phase-boundary review (every 6-8 weeks)", "text": "30-45 minutes; score progress against that phase's milestone checkpoints and decide whether to proceed, extend, or cut scope." }
+    ],
+    "metricsPerPhase": [
+      { "lead": "Phase 1", "text": "warehouse course completed, one dataset migrated." },
+      { "lead": "Phase 2", "text": "DAG running on schedule with working retries and alerts." },
+      { "lead": "Phase 3", "text": "test suite catching seeded bad data; at least one real alert resolved." },
+      { "lead": "Phase 4", "text": "case study public and linked; one mock conversation completed." }
+    ],
+    "trackingStructure": [
+      { "lead": "Format", "text": "a single markdown file, one row per week: date, hours logged, current phase, this week's most important thing done, any blocker." },
+      { "lead": "What does not belong in it", "text": "exhaustive task logs or code snippets; if the log becomes a chore, it stops getting used." },
+      { "lead": "At each phase boundary", "text": "append a short \"phase closed\" line: checkpoints met yes/no, and if not, which course-correction path was applied." }
+    ],
+    "checkInActions": [
+      { "lead": "On track", "text": "proceed to next week's action items as planned." },
+      { "lead": "Ahead", "text": "pull forward one item from the next phase's action list, but do not skip the phase-boundary milestone check." },
+      { "lead": "Behind", "text": "apply that phase's course-correction path already defined in the Roadmap, not a generic \"work harder.\"" }
+    ]
+  },
+  "closing": "Jordan, this plan does not guarantee that in 6 months you'll be able to call yourself a Senior Data Engineer and have every stranger agree. It guarantees something more useful: a sequenced way to turn two self-directed projects you already built into one hardened, tested, orchestrated system, plus an honest, weekly signal for whether that is actually happening. The gaps that remain are the kind that close with hours and attention, not the kind that require rebuilding your fundamentals. Ten hours a week, spent in this order, gets you there.",
+  "glance": {
+    "verdictLine": "VERDICT: Realistic with an adjusted scope — core pipeline-orchestration and warehouse skills plus a two-project portfolio by Aug 2, 2026",
+    "phases": [
+      { "label": "P1 (Feb 2-Mar 15)", "detail": "Warehouse course + one dataset migrated" },
+      { "label": "P2 (Mar 16-Apr 26)", "detail": "Cron pipeline rebuilt as a scheduled, alerting DAG" },
+      { "label": "P3 (Apr 27-Jun 7)", "detail": "Test suite catching seeded bad data; monitoring live" },
+      { "label": "P4 (Jun 8-Aug 2)", "detail": "Case study public, resume refreshed, mock conversation done" }
+    ],
+    "topRisks": [
+      { "label": "Day-job workload spikes", "detail": "watch for any week under 6 hours by the Phase 1-2 boundary." },
+      { "label": "Motivation dip with no external deadline", "detail": "watch mid-Phase 3; two quiet weeks under 6 hrs is the signal." }
+    ],
+    "thisWeek": "Start the warehouse course and stand up a free-tier BigQuery or Snowflake project."
+  }
+}
