@@ -25,6 +25,7 @@ const { values: args } = parseArgs({
     out:      { type: 'string',  short: 'o', default: './planright-roadmap.docx' },
     quick:    { type: 'boolean', short: 'q', default: false },
     model:    { type: 'string',  short: 'm', default: 'claude-opus-4-6' },
+    uv:       { type: 'boolean',              default: false },
     help:     { type: 'boolean', short: 'h', default: false },
   },
   allowPositionals: false,
@@ -46,6 +47,11 @@ OPTIONS
   -o, --out <file>             Output .docx path  [default: ./planright-roadmap.docx]
   -q, --quick                  Abbreviated 10-14 page roadmap (faster)
   -m, --model <id>             Claude model  [default: claude-opus-4-6]
+      --uv                     Run Python (PDF/DOCX extraction, charts) via
+                                  "uv run --with", which auto-installs deps
+                                  on the fly. Default is direct "python" on
+                                  PATH — install matplotlib/numpy/pdfminer.six
+                                  /python-docx yourself, or pass --uv instead.
   -h, --help                   Show this help
 
 ENVIRONMENT
@@ -136,4 +142,5 @@ await run({
   outPath: args.out,
   quick: args.quick,
   model: args.model,
+  useUv: args.uv,
 });

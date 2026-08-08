@@ -122,6 +122,10 @@ npx planright [options]
   -o, --out <file>           Output file path  [default: ./planright-roadmap.docx]
   -q, --quick                10-14 page essential roadmap (faster, lower cost)
   -m, --model <id>           Claude model  [default: claude-opus-4-6]
+      --uv                   Run Python via `uv run --with` (auto-installs
+                                deps). Default is direct `python` on PATH —
+                                have matplotlib, numpy, pdfminer.six, and
+                                python-docx installed yourself, or pass --uv.
   -h, --help                 Show this help
 ```
 
