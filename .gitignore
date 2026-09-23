@@ -12,6 +12,7 @@ npm-debug.log*
 
 # Generated output
 *.docx
+*.pdf
 
 # Skill packaging output
 *.skill

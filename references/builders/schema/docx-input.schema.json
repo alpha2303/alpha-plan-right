@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "PlanRight docx builder input",
-  "description": "Content contract for references/builders/build_docx.mjs. All navy/gold styling, page layout, table formatting, and the fixed 10-page assembly order are implemented by the builder itself — this schema covers only the per-run content. Score-based table coloring (Gap Analysis) and risk-row highlighting (Risk Register) are computed by the builder from plain fields, not supplied here.",
+  "description": "Content contract for references/builders/build_docx.mjs and build_pdf.mjs, both of which render the same block model from references/builders/doc_model.mjs. All navy/gold styling, page layout, table formatting, and the fixed 10-page assembly order are implemented by the builders — this schema covers only the per-run content. Score-based table coloring (Gap Analysis) and risk-row highlighting (Risk Register) are computed by doc_model.mjs from plain fields, not supplied here. The maxLength on text fields is a coarse backstop for the word budgets in master-prompt.md's LENGTH BUDGETS section, which references/builders/budgets.mjs enforces exactly; a value can satisfy maxLength and still be rejected for exceeding its word budget.",
   "type": "object",
   "required": [
     "person", "cover", "preface", "realityCheck", "gapAnalysis",
@@ -14,8 +14,8 @@
       "required": ["text"],
       "additionalProperties": false,
       "properties": {
-        "lead": { "type": "string", "description": "Bold lead-in phrase, omit or empty for a plain bullet." },
-        "text": { "type": "string" }
+        "lead": { "type": "string", "maxLength": 60, "description": "Bold lead-in phrase, omit or empty for a plain bullet." },
+        "text": { "type": "string", "maxLength": 175, "description": "Budget: 25 words." }
       }
     },
     "labelDetail": {
@@ -23,8 +23,8 @@
       "required": ["label", "detail"],
       "additionalProperties": false,
       "properties": {
-        "label": { "type": "string" },
-        "detail": { "type": "string" }
+        "label": { "type": "string", "maxLength": 80 },
+        "detail": { "type": "string", "maxLength": 210 }
       }
     }
   },
@@ -54,14 +54,14 @@
       "required": ["intro", "howToRead", "willWont"],
       "additionalProperties": false,
       "properties": {
-        "intro": { "type": "string", "description": "One short paragraph." },
+        "intro": { "type": "string", "maxLength": 420, "description": "One short paragraph. Budget: 60 words." },
         "howToRead": {
-          "type": "array", "items": { "$ref": "#/definitions/leadBullet" },
-          "description": "Typically 3 bullets: start with Reality Check, roadmap is the operating manual, final page is the reorientation tool."
+          "type": "array", "items": { "$ref": "#/definitions/leadBullet" }, "maxItems": 3,
+          "description": "3 bullets: start with the Reality Check, the roadmap is the operating manual, the final page is the reorientation tool."
         },
         "willWont": {
-          "type": "array", "items": { "$ref": "#/definitions/leadBullet" },
-          "description": "Typically 2 bullets: \"It will not\" / \"It will\"."
+          "type": "array", "items": { "$ref": "#/definitions/leadBullet" }, "maxItems": 2,
+          "description": "2 bullets: \"It will not\" / \"It will\"."
         }
       }
     },
@@ -79,11 +79,14 @@
             "Not realistic as framed"
           ]
         },
-        "adjustedTimeline": { "type": "string" },
-        "adjustedAmbitionShort": { "type": "string" },
-        "framingParagraph": { "type": "string", "description": "One or two prose sentences stating the verdict and its immediate implication." },
-        "evidence": { "type": "array", "items": { "$ref": "#/definitions/leadBullet" } },
-        "winningParagraph": { "type": "string", "description": "One paragraph: what winning looks like under this verdict." }
+        "adjustedTimeline": { "type": "string", "maxLength": 160 },
+        "adjustedAmbitionShort": { "type": "string", "maxLength": 160 },
+        "framingParagraph": { "type": "string", "maxLength": 350, "description": "One or two prose sentences stating the verdict and its immediate implication. Budget: 50 words." },
+        "evidence": {
+          "type": "array", "items": { "$ref": "#/definitions/leadBullet" }, "maxItems": 7,
+          "description": "5-7 bullets. Budget: 25 words each."
+        },
+        "winningParagraph": { "type": "string", "maxLength": 490, "description": "One paragraph: what winning looks like under this verdict. Budget: 70 words." }
       }
     },
     "gapAnalysis": {
@@ -91,17 +94,17 @@
       "required": ["intro", "rows", "radarChartImage", "briefings", "overallVerdict"],
       "additionalProperties": false,
       "properties": {
-        "intro": { "type": "string" },
+        "intro": { "type": "string", "maxLength": 245, "description": "Budget: 35 words." },
         "rows": {
           "type": "array",
-          "description": "One row per requirement. Score color band (>=8 green, 5-7 amber, <5 red) is computed by the builder.",
+          "description": "One row per requirement. Score color band (>=8 green, 5-7 amber, <5 red) is computed by doc_model.mjs.",
           "items": {
             "type": "object",
             "required": ["requirement", "assessment", "score"],
             "additionalProperties": false,
             "properties": {
-              "requirement": { "type": "string" },
-              "assessment": { "type": "string" },
+              "requirement": { "type": "string", "maxLength": 80 },
+              "assessment": { "type": "string", "maxLength": 140, "description": "A table cell, not a paragraph. Budget: 20 words." },
               "score": { "type": "integer", "minimum": 1, "maximum": 10 }
             }
           }
@@ -115,14 +118,17 @@
             "required": ["title", "blunt", "closingSteps", "fallback"],
             "additionalProperties": false,
             "properties": {
-              "title": { "type": "string" },
-              "blunt": { "type": "string" },
-              "closingSteps": { "type": "array", "items": { "type": "string" }, "description": "Numbered, sequenced steps with time estimates." },
-              "fallback": { "type": "string" }
+              "title": { "type": "string", "maxLength": 80 },
+              "blunt": { "type": "string", "maxLength": 210, "description": "Budget: 30 words." },
+              "closingSteps": {
+                "type": "array", "items": { "type": "string", "maxLength": 140 }, "maxItems": 5,
+                "description": "Numbered, sequenced steps, each opening with its time estimate. Budget: 20 words each."
+              },
+              "fallback": { "type": "string", "maxLength": 175, "description": "Budget: 25 words." }
             }
           }
         },
-        "overallVerdict": { "type": "string" }
+        "overallVerdict": { "type": "string", "maxLength": 420, "description": "Budget: 60 words." }
       }
     },
     "researchBrief": {
@@ -130,7 +136,7 @@
       "required": ["intro", "summaryRows", "sections"],
       "additionalProperties": false,
       "properties": {
-        "intro": { "type": "string" },
+        "intro": { "type": "string", "maxLength": 245, "description": "Budget: 35 words." },
         "summaryRows": {
           "type": "array",
           "items": {
@@ -138,9 +144,9 @@
             "required": ["fact", "detail", "source"],
             "additionalProperties": false,
             "properties": {
-              "fact": { "type": "string" },
-              "detail": { "type": "string" },
-              "source": { "type": "string" }
+              "fact": { "type": "string", "maxLength": 80 },
+              "detail": { "type": "string", "maxLength": 140, "description": "Budget: 20 words." },
+              "source": { "type": "string", "maxLength": 80 }
             }
           }
         },
@@ -152,8 +158,11 @@
             "required": ["heading", "bullets"],
             "additionalProperties": false,
             "properties": {
-              "heading": { "type": "string" },
-              "bullets": { "type": "array", "items": { "type": "string" } }
+              "heading": { "type": "string", "maxLength": 80 },
+              "bullets": {
+                "type": "array", "items": { "type": "string", "maxLength": 175 }, "maxItems": 5,
+                "description": "At most 5 per section, each one finding with its source cited inline. Budget: 25 words each."
+              }
             }
           }
         }
@@ -173,11 +182,11 @@
             "required": ["phaseAndDates", "objective", "keyActivities", "checkpoint", "weeklyTime"],
             "additionalProperties": false,
             "properties": {
-              "phaseAndDates": { "type": "string" },
-              "objective": { "type": "string" },
-              "keyActivities": { "type": "string", "description": "Condensed to one line." },
-              "checkpoint": { "type": "string" },
-              "weeklyTime": { "type": "string" }
+              "phaseAndDates": { "type": "string", "maxLength": 110 },
+              "objective": { "type": "string", "maxLength": 126, "description": "Budget: 18 words." },
+              "keyActivities": { "type": "string", "maxLength": 154, "description": "Condensed to one line. Budget: 22 words." },
+              "checkpoint": { "type": "string", "maxLength": 140, "description": "Budget: 20 words." },
+              "weeklyTime": { "type": "string", "maxLength": 30 }
             }
           }
         },
@@ -186,19 +195,58 @@
           "description": "Count scales with timeline length per the master prompt's Phase 4 scaling rule; no fixed count.",
           "items": {
             "type": "object",
-            "required": ["title", "objective", "actions", "weekly", "checkpoints", "correction"],
+            "required": ["title", "objective", "dailySchedule", "weekly", "checkpoints", "correction"],
             "additionalProperties": false,
             "properties": {
-              "title": { "type": "string" },
-              "objective": { "type": "string" },
-              "actions": { "type": "array", "items": { "type": "string" }, "description": "5-8 concrete action items." },
-              "weekly": { "type": "string" },
-              "checkpoints": { "type": "array", "items": { "type": "string" } },
-              "correction": { "type": "string" }
+              "title": { "type": "string", "maxLength": 110 },
+              "objective": { "type": "string", "maxLength": 210, "description": "A specific outcome, not an activity. Budget: 30 words." },
+              "dailySchedule": {
+                "type": "object",
+                "description": "The phase's day-by-day plan, rendered as a table. This replaced the old free-text `actions` list: the schedule IS the action list, sequenced by day.",
+                "required": ["mode", "rows"],
+                "additionalProperties": false,
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": ["daily", "weekly-template"],
+                    "description": "\"daily\" for phases up to about 6 weeks: one row per day or per 2-3 day block, in calendar order. \"weekly-template\" for longer or directional phases: one row per weekday describing a week that repeats."
+                  },
+                  "note": { "type": "string", "maxLength": 175, "description": "One line above the table saying how to read it, e.g. that the week repeats for the phase's duration. Budget: 25 words." },
+                  "rows": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 16,
+                    "description": "Hard cap of 16 rows. A phase longer than 16 days uses day blocks (\"Days 8-10\") or weekly-template mode rather than more rows.",
+                    "items": {
+                      "type": "object",
+                      "required": ["day", "cover", "output", "hours"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "day": { "type": "string", "maxLength": 40, "description": "\"Day 3\", \"Days 8-10 (Oct 5-7)\", or a weekday name in weekly-template mode." },
+                        "cover": { "type": "string", "maxLength": 154, "description": "What to actually work through, named specifically. Budget: 22 words." },
+                        "output": { "type": "string", "maxLength": 112, "description": "The concrete artifact that exists at the end of the day. Budget: 16 words." },
+                        "hours": { "type": "string", "maxLength": 20, "description": "e.g. \"8h\" or \"4-5h\"." }
+                      }
+                    }
+                  }
+                }
+              },
+              "weekly": { "type": "string", "maxLength": 210, "description": "Weekly time investment and its split. Budget: 30 words." },
+              "checkpoints": {
+                "type": "array", "items": { "type": "string", "maxLength": 126 }, "maxItems": 5,
+                "description": "Budget: 18 words each."
+              },
+              "correction": {
+                "type": "array", "items": { "type": "string", "maxLength": 140 }, "maxItems": 3,
+                "description": "2-3 bullets: what being behind at the checkpoint means and what to do. Budget: 20 words each."
+              }
             }
           }
         },
-        "sequencingLogic": { "type": "string", "description": "Short paragraph on why phases are ordered this way." }
+        "sequencingLogic": {
+          "type": "array", "items": { "type": "string", "maxLength": 175 }, "maxItems": 5,
+          "description": "3-5 bullets on why the phases are ordered this way and what breaks if reordered. Budget: 25 words each."
+        }
       }
     },
     "risk": {
@@ -214,16 +262,27 @@
             "required": ["risk", "category", "warningSign", "mitigation", "priority"],
             "additionalProperties": false,
             "properties": {
-              "risk": { "type": "string" },
+              "risk": { "type": "string", "maxLength": 154, "description": "Budget: 22 words." },
               "category": { "type": "string", "enum": ["Market", "Execution", "Personal"] },
-              "warningSign": { "type": "string" },
-              "mitigation": { "type": "string" },
+              "warningSign": { "type": "string", "maxLength": 175, "description": "Budget: 25 words." },
+              "mitigation": { "type": "string", "maxLength": 210, "description": "Budget: 30 words." },
               "priority": { "type": "boolean", "description": "True on the single highest-priority row to gold-border; false elsewhere." }
             }
           }
         },
-        "priorityNote": { "type": "string", "description": "One sentence naming the priority row and why." },
-        "planB": { "type": "string" }
+        "priorityNote": { "type": "string", "maxLength": 210, "description": "One sentence naming the priority row and why. Budget: 30 words." },
+        "planB": {
+          "type": "object",
+          "required": ["framing", "points"],
+          "additionalProperties": false,
+          "properties": {
+            "framing": { "type": "string", "maxLength": 245, "description": "One or two sentences naming the fallback position. Budget: 35 words." },
+            "points": {
+              "type": "array", "items": { "type": "string", "maxLength": 175 }, "maxItems": 5,
+              "description": "3-5 bullets giving the evidence that this is a real alternative, not a consolation prize. Budget: 25 words each."
+            }
+          }
+        }
       }
     },
     "accountability": {
@@ -237,25 +296,25 @@
         "checkInActions": { "type": "array", "items": { "$ref": "#/definitions/leadBullet" } }
       }
     },
-    "closing": { "type": "string", "description": "One closing paragraph addressed directly to the person." },
+    "closing": { "type": "string", "maxLength": 840, "description": "One closing paragraph addressed directly to the person. The one place a longer prose voice is allowed. Budget: 120 words." },
     "glance": {
       "type": "object",
       "required": ["verdictLine", "phases", "topRisks", "thisWeek"],
       "additionalProperties": false,
       "properties": {
-        "verdictLine": { "type": "string" },
+        "verdictLine": { "type": "string", "maxLength": 210, "description": "Budget: 30 words." },
         "phases": {
           "type": "array",
-          "description": "One entry per roadmap phase, same count as roadmap.phases.",
+          "description": "One entry per roadmap phase, same count as roadmap.phases. detail budget: 18 words.",
           "items": { "$ref": "#/definitions/labelDetail" }
         },
         "topRisks": {
           "type": "array",
-          "description": "Exactly 2.",
+          "description": "Exactly 2. detail budget: 30 words.",
           "minItems": 2, "maxItems": 2,
           "items": { "$ref": "#/definitions/labelDetail" }
         },
-        "thisWeek": { "type": "string", "description": "The single most important action to take this week." }
+        "thisWeek": { "type": "string", "maxLength": 210, "description": "The single most important action to take this week. Budget: 30 words." }
       }
     }
   }

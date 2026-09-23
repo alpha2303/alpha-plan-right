@@ -2,9 +2,9 @@
 name: planright
 description: >
   Builds a realistic, research-grounded roadmap to help someone achieve a stated
-  ambition within a stated timeline, delivered as a richly formatted Word document
-  (.docx). Invoke with: /planright with your resume attached (or pasted) and your
-  ambition and timeline described in the message.
+  ambition within a stated timeline, delivered as a richly formatted document in
+  both Word (.docx) and PDF. Invoke with: /planright with your resume attached
+  (or pasted) and your ambition and timeline described in the message.
   Use this skill whenever the user types /planright, describes a career or life goal
   and asks for a plan, asks "how do I get from here to X", wants an honest read on
   whether their goal and timeline are realistic, or says anything like "help me plan
@@ -19,12 +19,15 @@ description: >
 
 # PlanRight — Realistic Roadmap Builder
 
-> **Packaging note for maintainers:** this skill's docx/chart generation
-> depends on `references/builders/` (the standardized builder and chart
-> scripts plus their JSON schemas), not just `references/master-prompt.md`.
-> Whatever process packages this skill into a `.skill` file must include the
-> entire `references/` tree, including the `builders/` subfolder, or Step 5
-> below will have nothing to invoke.
+> **Packaging note for maintainers:** this skill's document and chart
+> generation depends on `references/builders/` (the standardized renderers,
+> the shared document model, and their JSON schemas), not just
+> `references/master-prompt.md`. Whatever process packages this skill into a
+> `.skill` file must include the entire `references/` tree, including the
+> `builders/` subfolder, or Step 5 below will have nothing to invoke.
+> `build_docx.mjs` and `build_pdf.mjs` both import `doc_model.mjs`,
+> `style.mjs`, and `budgets.mjs` from the same directory, so a partial copy
+> fails at import time rather than degrading.
 
 ## Invocation
 
@@ -139,34 +142,43 @@ research in Phase 1 and Phase 2. Every phase builds on the previous one.
 
 ## Step 4: Output — What You Are Building
 
-A single .docx file in this exact page order:
+Two files, a .docx and a .pdf, both rendered from the same content in this
+exact page order:
 
 1. Cover page — ambition (adjusted form), original ambition in smaller text, date
 2. Preface — how to read the document, what it will and won't do
 3. Reality Check — the verdict box: is this achievable in this timeline
 4. Gap Analysis — scoring table, skill-gap radar chart, Gap Briefing blocks for every score 7 or below
 5. Research Brief — the evidence behind the Reality Check verdict
-6. The Roadmap — timeline chart scaled to the actual stated timeline, milestone table, phase-by-phase detail
+6. The Roadmap — timeline chart scaled to the actual stated timeline, milestone table, phase-by-phase detail with a daily schedule table inside every phase
 7. Risk and Contingency Planning — risk register table, Plan B
 8. Accountability and Tracking — check-in cadence, metrics, tracking format
 9. Closing paragraph addressed directly to the person
 10. Roadmap at a Glance — final page, one page only, dark navy design
 
-This must match `references/master-prompt.md`'s WORD DOCUMENT REQUIREMENTS
+This must match `references/master-prompt.md`'s DOCUMENT REQUIREMENTS
 page order exactly; if you edit one, edit both.
 
-8 mandatory visual elements — reality check verdict box, color-coded gap
+9 mandatory visual elements — reality check verdict box, color-coded gap
 scoring table, skill-gap radar chart, roadmap timeline (Gantt-style) chart,
-milestone table, risk register table, research summary table, and the final
-reference card. These are already implemented by the standardized builder
-and chart scripts in `references/builders/` — produce the JSON data
-described in `references/master-prompt.md`'s VISUALS REQUIREMENTS section,
-then run the standardized scripts per Step 5. Do not write new
-docx-generation or chart-generation code.
+milestone table, a daily schedule table per roadmap phase, risk register
+table, research summary table, and the final reference card. These are
+already implemented by the standardized builder and chart scripts in
+`references/builders/` — produce the JSON data described in
+`references/master-prompt.md`'s VISUALS REQUIREMENTS section, then run the
+standardized scripts per Step 5. Do not write new document-generation or
+chart-generation code, and do not convert the .docx to PDF with LibreOffice,
+Word, or any other tool: `build_pdf.mjs` renders the PDF natively from the
+same content.
+
+The daily schedule table replaces the old free-text action list: it is the
+phase's action list, sequenced by day, so do not write both. Its
+granularity rule and 16-row cap are in the master prompt's Phase 4.
 
 Document spec: navy (#1F3864) and gold (#C9A84C), Arial 11pt, US Letter,
 1-inch margins, running headers — all implemented by the standardized
-builder.
+builders. The PDF substitutes Helvetica, which is metrically compatible
+with Arial, so both formats break lines in the same places.
 
 ---
 
@@ -185,11 +197,28 @@ builder.
    `references/builders/schema/docx-input.schema.json`, referencing the two
    PNG paths above in its `gapAnalysis.radarChartImage` /
    `roadmap.ganttChartImage` fields
-4. Run: `node references/builders/build_docx.mjs docx_input.json <output>.docx`
-5. Verify the .docx was created — debug the JSON and rerun if the script errors
-6. Save to outputs folder and share with user
+4. Build both formats from that one JSON file:
+   ```bash
+   node references/builders/build_docx.mjs docx_input.json <output>.docx
+   node references/builders/build_pdf.mjs  docx_input.json <output>.pdf
+   ```
+   Both read the same input and render the same document model, so they
+   cannot disagree. Neither needs LibreOffice or Word: the PDF is rendered
+   natively, not converted.
+5. Verify both files were created — debug the JSON and rerun if either
+   script errors. A length-budget failure prints every over-long field at
+   once, so fix them all before rerunning rather than one per cycle. If a
+   renderer instead fails with `ERR_MODULE_NOT_FOUND` for `docx` or
+   `pdfkit`, its npm dependencies are not installed next to the scripts;
+   run this once and retry:
+   ```bash
+   npm install --prefix references/builders docx pdfkit
+   ```
+   The `--prefix` is required: Node resolves these imports from the
+   renderer's own directory, not from the working directory.
+6. Save both to the outputs folder and share both with the user
 
-This must match `references/master-prompt.md`'s WORD DOCUMENT REQUIREMENTS
+This must match `references/master-prompt.md`'s DOCUMENT REQUIREMENTS
 page order exactly; if you edit one, edit both.
 
 ---
@@ -208,5 +237,10 @@ page order exactly; if you edit one, edit both.
   paragraphs for the verdict framing, the Preface opener, and the Closing;
   everywhere else (research findings, gap assessments, phase detail) use
   short, labeled bullets instead of meaty paragraphs.
+- Write to the length budgets the first time. Every field has a hard word
+  limit, listed in `references/master-prompt.md`'s LENGTH BUDGETS section
+  and enforced by `references/builders/budgets.mjs`. The builder refuses to
+  produce the document if anything runs over and prints every offender, so
+  an over-long draft costs a full rebuild cycle.
 - No em dashes. Commas, colons, or periods only.
 - Navy (#1F3864) and gold (#C9A84C) throughout. Arial, 11pt, US Letter.

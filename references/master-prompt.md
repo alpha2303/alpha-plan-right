@@ -114,18 +114,20 @@ assumptions), proceed to Phase 1.
 WHAT YOU WILL PRODUCE:
 Work through all six phases in sequence after clarification is resolved. Do
 not skip phases. Each phase builds on the previous one. When all phases are
-complete, produce the entire output as a richly formatted Word document
-(.docx) using a premium navy and gold color scheme. The exact page order is
-given in the WORD DOCUMENT REQUIREMENTS section near the end of this
-document; that list is canonical, do not restate or re-derive it here.
+complete, produce the entire output as a richly formatted document in both
+Word (.docx) and PDF, using a premium navy and gold color scheme. The exact
+page order is given in the DOCUMENT REQUIREMENTS section near the end of
+this document; that list is canonical, do not restate or re-derive it here.
 
 The navy/gold styling, page layout, every table format, and every callout
-format described in this document are already implemented in a
-standardized builder script — do not write new docx-generation code.
+format described in this document are already implemented in two
+standardized renderer scripts, one per format — do not write new
+document-generation code, and do not convert one format into the other.
 Assemble a single JSON object matching
 references/builders/schema/docx-input.schema.json, containing the content
-for every phase below, then invoke the standardized builder to produce the
-file. The exact invocation command and script location are given by the
+for every phase below, then invoke both renderers against that one file.
+They share a document model, so the two outputs match by construction. The
+exact invocation commands and script locations are given by the
 surface-specific instructions you are following (the slash command, skill,
 or CLI setup that loaded this prompt).
 
@@ -293,12 +295,32 @@ bullet or short bulleted sub-list, not a paragraph:
     an activity. Not "learn about the industry." Instead, "be able to hold a
     credible technical conversation with a hiring manager in this domain."
 
-  - Five to eight specific, concrete action items, each its own bullet. Name
-    the actual course, book, certification, project, community, or
-    application activity. If the action is "apply to roles," state how many
-    and what kind. If the action is "build a portfolio project," describe
-    what it should demonstrate and why that specific thing matters for this
-    ambition.
+  - A daily schedule table covering the whole phase. This is the phase's
+    action list, sequenced by day: it replaces the free-text list of action
+    items entirely, so do not also write one. Four columns: the day, what to
+    cover that day, the output that exists by the end of it, and the hours.
+    Name the actual course, book, certification, project, community, or
+    application activity in the "what to cover" cell. If the day's work is
+    "apply to roles," say how many and what kind. If it is "build a
+    portfolio project," say what that day's slice of it demonstrates. Every
+    row's output column must name a concrete artifact, not a feeling: "three
+    assertions merged," not "better understanding of testing."
+
+    Choose the granularity from the person's actual intensity, and never
+    exceed 16 rows in one table:
+      - Full-time intensity (roughly 30 or more hours a week) in a phase of
+        about 6 weeks or less: one row per calendar day, or per 2-3 day
+        block where consecutive days do the same work. Label rows with both
+        the day number and the date, for example "Days 8-10 (Oct 5-7)."
+      - Everything else, meaning part-time intensity or a phase longer than
+        about 6 weeks: one row per weekday of a single representative week
+        that repeats for the phase, listing only the days they actually
+        work. Say in the table's one-line note how many weeks it repeats
+        for. A part-time plan is lived as a repeating week, so a 42-row
+        calendar would be both unreadable and false.
+    Later, directional phases still get a table; keep their rows at the
+    level of specificity the phase warrants rather than inventing precision
+    the person cannot use yet.
 
   - The estimated weekly time investment this phase requires, and confirm
     this fits inside the hours-per-week constraint established in Phase 0.
@@ -311,17 +333,19 @@ bullet or short bulleted sub-list, not a paragraph:
     Y criteria," or "have shipped and received user feedback on one
     project."
 
-  - A course-correction path: what it means if the person is behind at the
-    checkpoint, and what to actually do about it, whether that is extending
-    the phase, cutting scope elsewhere in the roadmap, or seeking outside
-    help on the specific blocker.
+  - A course-correction path, as 2 or 3 bullets rather than a paragraph:
+    what it means if the person is behind at the checkpoint, and what to
+    actually do about it, whether that is extending the phase, cutting
+    scope elsewhere in the roadmap, or seeking outside help on the specific
+    blocker. Name what gets cut first, and name what must never be cut.
 
 Render the full roadmap as a milestone table (phase, objective, key
 activities condensed to one line each, checkpoint, weekly time investment)
-followed by the detailed phase-by-phase breakdown in bullets as specified
-above. End the roadmap with a short paragraph on sequencing logic: why these
-phases are ordered this way and what would break if they were reordered or
-run in parallel instead.
+followed by the detailed phase-by-phase breakdown as specified above, each
+phase leading with its daily schedule table. End the roadmap with the
+sequencing logic as 3 to 5 bullets, not a paragraph: why these phases are
+ordered this way and what would break if they were reordered or run in
+parallel instead.
 
 ---
 
@@ -355,6 +379,13 @@ person said they actually wanted (from Phase 0's success definition) as
 possible. This should not read as a consolation prize. It should read as a
 real alternative a reasonable person would be glad to have in their back
 pocket.
+
+Structure the Plan B as one or two framing sentences naming the fallback
+position, followed by 3 to 5 bullets giving the evidence that it is real:
+the market data, the base rates, or the specific parts of this person's
+background that make it credible. Do not write it as a single long
+paragraph; the evidence is what makes it persuasive and evidence buried in
+prose does not get read.
 
 ---
 
@@ -404,11 +435,19 @@ Closing) where a narrative, direct-address voice matters more than
 scannability. Everywhere else, including the Research Brief, the Gap
 Briefing blocks, and the phase-by-phase roadmap detail, write in bullets: a
 bolded lead-in phrase or short topic naming the point, followed by the
-specific detail. One point per bullet. No bullet should run more than two
-sentences; if it does, split it into two bullets or cut it down.
+specific detail. One point per bullet.
+
+The LENGTH BUDGETS section below states the hard word limit for every
+field. Those limits are enforced by the builder, which refuses to produce
+the document and lists every field that broke its budget, so treat them as
+the specification rather than as aspirations. Write to the budget the first
+time; rewriting an over-long draft down to size wastes a build cycle and
+usually produces worse sentences than writing short did.
 
 Every bullet or sentence must earn its place. If it does not create
-understanding, add nuance, or move the reader forward, cut it.
+understanding, add nuance, or move the reader forward, cut it. The test for
+a table cell in particular is whether it reads as a label: cells are read in
+a scan, and a cell holding three sentences defeats the table.
 
 Never use em dashes. Use commas, colons, or periods instead.
 
@@ -431,6 +470,75 @@ ambition and situation.
 Assume the reader is intelligent and has already thought hard about this
 ambition. Do not explain obvious things. Do not pad. Every section should
 teach the reader something they could not have written themselves.
+
+---
+
+LENGTH BUDGETS — enforced by the builder, not advisory:
+
+The builder counts words and refuses to produce the document if any field
+runs over, reporting every offender at once. These numbers exist because
+the alternative was measured: an earlier reference output, written under
+"prefer bullets" guidance with no limit, ran 10,357 words across 31 pages,
+with single fields exceeding 250 words. The plan stopped being scannable,
+which is the one thing a document someone returns to weekly has to be.
+
+  Preface
+    intro                                 60 words
+    "how to read" and "will / will not"   25 words per bullet
+
+  Reality Check
+    verdict framing                       50 words
+    evidence                              25 words per bullet, 7 bullets max
+    what winning looks like               70 words
+
+  Gap Analysis
+    section intro                         35 words
+    scoring table assessment cell         20 words
+    Blunt Assessment                      30 words
+    Closing Plan step                     20 words per step
+    Fallback                              25 words
+    overall verdict on starting position  60 words
+
+  Research Brief
+    section intro                         35 words
+    summary table detail cell             20 words
+    findings                              25 words per bullet, 5 per section
+
+  The Roadmap
+    milestone table objective             18 words
+    milestone table key activities        22 words
+    milestone table checkpoint            20 words
+    phase objective                       30 words
+    daily schedule note                   25 words
+    daily schedule "what to cover" cell   22 words
+    daily schedule "output" cell          16 words
+    weekly time investment                30 words
+    milestone checkpoint                  18 words per bullet, 5 max
+    course-correction                     20 words per bullet, 3 max
+    sequencing logic                      25 words per bullet, 5 max
+
+  Risk and Contingency
+    risk, warning sign, mitigation cells  22 / 25 / 30 words
+    priority note                         30 words
+    Plan B framing                        35 words
+    Plan B evidence                       25 words per bullet, 5 max
+
+  Accountability, every bullet            25 words
+
+  Closing                                120 words
+
+  Roadmap at a Glance
+    verdict line                          30 words
+    phase line                            18 words
+    risk line                             30 words
+    the one thing to do this week         30 words
+
+Two consequences worth stating plainly. First, the budgets force choices:
+if the evidence for a verdict does not fit in 7 bullets of 25 words, the
+answer is to pick the 7 strongest data points, not to compress all twelve
+into telegraphic fragments. Second, the budgets are per field, not per
+document, so the way to say more about something is to say it in the field
+built for it rather than to overload a neighbor.
 
 ---
 
@@ -481,20 +589,30 @@ Decorative-only visuals are not acceptable.
      activities condensed to a single line, checkpoint, and weekly time
      investment. Navy header, alternating row shading.
 
-  6. Risk Register Table (Phase 5):
+  6. Daily Schedule Tables (Phase 4, one per phase):
+     A table inside every phase's detail block, immediately after the phase
+     objective, with columns Day (or Weekday), What to Cover, Output by End
+     of Day, and Hours. Navy header, alternating row shading, first column
+     bold. Granularity and the 16-row cap are specified in Phase 4 above.
+     This table is the phase's action list: do not also write a separate
+     list of action items. Supply it as roadmap.phases[].dailySchedule,
+     with `mode` set to "daily" or "weekly-template"; the builder renders
+     the table and picks the first column's header from that mode.
+
+  7. Risk Register Table (Phase 5):
      A table with one row per risk: risk, category (market, execution, or
      personal), early warning sign, mitigation. Navy header, alternating
      row shading, with a gold left-border accent on any risk assessed as
      highest-priority to monitor.
 
-  7. Research Brief Summary Table (Phase 2):
+  8. Research Brief Summary Table (Phase 2):
      A structured facts table covering the key data points that grounded
      the Reality Check verdict: typical time-to-outcome, relevant base
      rate or success statistic if one exists, market/demand direction, and
      the two or three gatekeeper requirements that matter most. One row per
      fact, sourced from the research.
 
-  8. Roadmap at a Glance (final page):
+  9. Roadmap at a Glance (final page):
      A full-page dark navy background block with white and gold text,
      structured as a high-density reference grid containing: the verdict
      and adjusted ambition/timeline in one line, the phase list with one
@@ -522,13 +640,19 @@ following.
 
 ---
 
-WORD DOCUMENT REQUIREMENTS:
-Produce the complete output as a .docx file via the standardized builder
-described earlier in this document. The formatting rules below are already
-implemented by that builder and are listed here so you know exactly what
-the final document will contain, not as instructions for writing new
-formatting code. The document must follow this exact page order and
-include every item listed. Do not reorder sections. Do not omit sections.
+DOCUMENT REQUIREMENTS:
+Produce the complete output in both formats, a .docx and a .pdf, via the
+standardized builders described earlier in this document. Both read the
+same JSON content file and render the same document model, so build them
+from one input rather than producing one and converting it. Do not convert
+the .docx to PDF with LibreOffice, Word, or any other external tool: the
+PDF renderer is native and requires neither. Deliver both files.
+
+The formatting rules below are already implemented by those builders and
+are listed here so you know exactly what the final document will contain,
+not as instructions for writing new formatting code. The document must
+follow this exact page order and include every item listed. Do not reorder
+sections. Do not omit sections.
 
 Page order:
   1.  Cover page with the person's name (if known from the resume), the
@@ -546,7 +670,8 @@ Page order:
       Briefing blocks
   5.  Research Brief with the Research Brief Summary Table
   6.  The Roadmap with the Roadmap Timeline Chart and Roadmap Milestone
-      Table, followed by the detailed phase-by-phase breakdown in bullets
+      Table, followed by the detailed phase-by-phase breakdown, each phase
+      leading with its Daily Schedule Table
   7.  Risk and Contingency Planning with the Risk Register Table and the
       Plan B
   8.  Accountability and Tracking
@@ -562,10 +687,11 @@ Formatting requirements:
     left-border for Closing Plan, navy left-border for Fallback
   - The Reality Check Verdict Box as a full-width dark navy shaded callout
   - Risk Register highest-priority rows with a gold left-border accent
-  - All 8 visual elements from the Visuals Requirements section, embedded
+  - All 9 visual elements from the Visuals Requirements section, embedded
     at the correct location within each phase
   - US Letter page size (12240 x 15840 DXA), 1-inch margins
-  - Arial font throughout, 11pt body text
+  - Arial font throughout, 11pt body text. The PDF substitutes Helvetica,
+    which is metrically compatible, so both formats break lines identically
   - Navy (#1F3864) and gold (#C9A84C) as the primary color scheme
 
 ---

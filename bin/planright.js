@@ -44,7 +44,8 @@ OPTIONS
                                  or raw resume text pasted inline
   -a, --ambition <text>        What you want to achieve, in your own words
   -t, --timeline <text>        How long you have or want to take
-  -o, --out <file>             Output .docx path  [default: ./planright-roadmap.docx]
+  -o, --out <file>             Output .docx path; the .pdf is written
+                                 alongside it  [default: ./planright-roadmap.docx]
   -q, --quick                  Abbreviated 10-14 page roadmap (faster)
   -m, --model <id>             Claude model  [default: claude-opus-4-6]
       --uv                     Run Python (PDF/DOCX extraction, charts) via
@@ -75,13 +76,13 @@ SLASH COMMAND (Claude Code / Claude Desktop — no API key needed)
   [attach your resume.pdf, describe your ambition and timeline in the message]
 
 WHAT YOU GET
-  A detailed Word document (.docx) with:
+  The same detailed document in both Word (.docx) and PDF, containing:
     • An honest Reality Check verdict on whether your ambition is achievable
       in your timeline, grounded in live research, not encouragement
     • A gap analysis scoring your current position against what the ambition
       actually requires, with a closing plan for every real gap
-    • A phased roadmap scaled to your actual timeline, with concrete
-      milestones, weekly time estimates, and course-correction checkpoints
+    • A phased roadmap scaled to your actual timeline, with a day-by-day
+      schedule table per phase, milestones, and course-correction checkpoints
     • A risk register with early warning signs and a credible Plan B
     • A one-page "Roadmap at a Glance" reference card for ongoing check-ins
   `);

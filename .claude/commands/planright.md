@@ -77,20 +77,49 @@ mandatory live web research. Do not skip or abbreviate any phase.
 ## Step 4b — Use the standardized builder (do not write new docx/chart code)
 
 The navy/gold styling, page layout, table formats, and chart styling
-described in the master prompt are already implemented in three
-standardized scripts installed alongside this command:
+described in the master prompt are already implemented in standardized
+scripts installed alongside this command:
 
 ```
-~/.claude/commands/planright-lib/build_docx.mjs
+~/.claude/commands/planright-lib/build_docx.mjs   (entry point, .docx)
+~/.claude/commands/planright-lib/build_pdf.mjs    (entry point, .pdf)
+~/.claude/commands/planright-lib/doc_model.mjs    (imported by both)
+~/.claude/commands/planright-lib/style.mjs        (imported by doc_model)
+~/.claude/commands/planright-lib/budgets.mjs      (imported by doc_model)
 ~/.claude/commands/planright-lib/chart_gantt.py
 ~/.claude/commands/planright-lib/chart_radar.py
 ```
 
-Follow the master prompt's VISUALS REQUIREMENTS and WORD DOCUMENT
-REQUIREMENTS sections to build the JSON data described there — the shape
-is fully specified by those sections' prose (schema files are not fetched
-by this install path; infer the JSON shape from the section descriptions
-rather than asking the user for a schema file). Then run (plain `python`,
+Only the two `build_*.mjs` scripts are invoked directly; the other three
+`.mjs` files are their shared imports and must sit in the same directory.
+
+If a build fails with `ERR_MODULE_NOT_FOUND`, the install is incomplete. If
+the missing name is `docx` or `pdfkit`, the npm packages were never
+installed next to the scripts, and this fixes it:
+
+```bash
+npm install --prefix ~/.claude/commands/planright-lib docx pdfkit
+```
+
+The `--prefix` matters: Node resolves these imports from the script's own
+directory, not from the directory you are working in, so installing them
+anywhere else will not be found. If the missing name is one of the local
+`.mjs` files instead, re-run the full install command from the README.
+
+Follow the master prompt's VISUALS REQUIREMENTS, LENGTH BUDGETS, and
+DOCUMENT REQUIREMENTS sections to build the JSON data described there — the
+shape is fully specified by those sections' prose (schema files are not
+fetched by this install path; infer the JSON shape from the section
+descriptions rather than asking the user for a schema file). Two things to
+get right the first time, because the builder rejects the file rather than
+quietly accepting it:
+
+- Every roadmap phase needs a `dailySchedule` with `mode` and `rows`. There
+  is no `actions` field any more; the daily schedule is the action list.
+- Every field has a hard word budget. The builder refuses to build and
+  lists each field that ran over.
+
+Then run (plain `python`,
 requires `matplotlib`/`numpy` already installed; if the user has said to
 use `uv` instead, prefix each chart command with `uv run --with matplotlib`
 / `uv run --with matplotlib --with numpy`):
@@ -100,11 +129,15 @@ cd $(mktemp -d)
 python ~/.claude/commands/planright-lib/chart_gantt.py gantt.json chart_gantt.png
 python ~/.claude/commands/planright-lib/chart_radar.py radar.json chart_radar.png
 node ~/.claude/commands/planright-lib/build_docx.mjs docx_input.json roadmap.docx
+node ~/.claude/commands/planright-lib/build_pdf.mjs  docx_input.json roadmap.pdf
 ```
 
-Do not write new docx-generation or chart-generation code — write only the
-three JSON files above.
+Both renderers read the same `docx_input.json`, so build both from that one
+file. Do not convert the .docx to PDF with LibreOffice, Word, or anything
+else: `build_pdf.mjs` renders the PDF natively and needs neither installed.
+Do not write new document-generation or chart-generation code — write only
+the three JSON files above.
 
 ## Step 5 — Deliver
 
-Save the final .docx to the outputs folder and share it with the user via a file link.
+Save both the .docx and the .pdf to the outputs folder and share both with the user via file links.

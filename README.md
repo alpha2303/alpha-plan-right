@@ -3,7 +3,7 @@
 **A realistic roadmap to your ambition — from your resume, your goal, and your timeline.**
 
 Describe what you want to achieve and by when, attach your resume, and get a
-detailed Word document that tells you honestly whether your ambition and
+detailed document, in both Word and PDF, that tells you honestly whether your ambition and
 timeline are achievable, exactly where your gaps are, and the specific,
 phased plan to get there. Before any of that, PlanRight asks you questions —
 it will not build a plan on assumptions it never checked with you.
@@ -32,19 +32,33 @@ mkdir -p ~/.claude/commands/planright-lib && \
     -o ~/.claude/commands/planright.md && \
   curl -fsSL https://raw.githubusercontent.com/YOUR-USERNAME/plan-right/main/references/master-prompt.md \
     -o ~/.claude/commands/planright-prompt.md && \
-  curl -fsSL https://raw.githubusercontent.com/YOUR-USERNAME/plan-right/main/references/builders/build_docx.mjs \
-    -o ~/.claude/commands/planright-lib/build_docx.mjs && \
-  curl -fsSL https://raw.githubusercontent.com/YOUR-USERNAME/plan-right/main/references/builders/chart_gantt.py \
-    -o ~/.claude/commands/planright-lib/chart_gantt.py && \
-  curl -fsSL https://raw.githubusercontent.com/YOUR-USERNAME/plan-right/main/references/builders/chart_radar.py \
-    -o ~/.claude/commands/planright-lib/chart_radar.py
+  for f in build_docx.mjs build_pdf.mjs doc_model.mjs style.mjs budgets.mjs chart_gantt.py chart_radar.py; do \
+    curl -fsSL "https://raw.githubusercontent.com/YOUR-USERNAME/plan-right/main/references/builders/$f" \
+      -o ~/.claude/commands/planright-lib/$f; \
+  done && \
+  npm install --prefix ~/.claude/commands/planright-lib docx pdfkit
 ```
 
 `planright.md` and `planright-prompt.md` are the content and reasoning; the
-three files in `planright-lib/` are the standardized, pre-built docx and
-chart generators — the agent fills in JSON content, it never writes new
-generation code. By default the chart scripts run under plain `python`, so
-you'll need `python` on PATH with `matplotlib` and `numpy` installed. If you'd
+files in `planright-lib/` are the standardized, pre-built document and chart
+generators — the agent fills in JSON content, it never writes new
+generation code.
+
+Two things that command sets up, both required:
+
+- **All five `.mjs` files together.** `build_docx.mjs` and `build_pdf.mjs`
+  share `doc_model.mjs`, `style.mjs`, and `budgets.mjs`, so a partial copy
+  fails at import time.
+- **`npm install --prefix`, not a plain `npm install`.** Node resolves a
+  script's imports from the script's own directory, so `docx` and `pdfkit`
+  have to live in `planright-lib/node_modules/`. Installing them anywhere
+  else, including the directory you happen to run Claude from, will not be
+  found. If a build fails with `ERR_MODULE_NOT_FOUND`, re-run just that
+  `npm install --prefix` line.
+
+The PDF is rendered natively, so nothing here needs LibreOffice or Word.
+By default the chart scripts run under plain `python`, so you'll need
+`python` on PATH with `matplotlib` and `numpy` installed. If you'd
 rather not manage that yourself, tell Claude to use [uv](https://docs.astral.sh/uv/)
 instead (e.g. "use uv for the Python commands") — `uv run --with` installs
 matplotlib/numpy on the fly with no pre-install needed.
@@ -121,7 +135,8 @@ npx planright [options]
   -r, --resume <file|text>   Resume file (.pdf, .docx, .txt) or pasted text
   -a, --ambition <text>      What you want to achieve, in your own words
   -t, --timeline <text>      How long you have or want to take
-  -o, --out <file>           Output file path  [default: ./planright-roadmap.docx]
+  -o, --out <file>           Output .docx path; the .pdf lands beside it
+                               [default: ./planright-roadmap.docx]
   -q, --quick                10-14 page essential roadmap (faster, lower cost)
   -m, --model <id>           Claude model  [default: claude-opus-4-6]
       --uv                   Run Python via `uv run --with` (auto-installs
@@ -172,7 +187,7 @@ starts.
 
 ## What You Get
 
-A single `.docx` file with:
+The same document in two formats, a `.docx` and a `.pdf`, both rendered natively from one source so they match page for page. No LibreOffice or Word conversion step is involved. Contents:
 
 | Section | What It Contains |
 |---|---|
@@ -181,13 +196,15 @@ A single `.docx` file with:
 | Reality Check | A direct verdict: is this ambition achievable in this timeline, grounded in live research — not encouragement |
 | Gap Analysis | Scoring table + Closing Plan blocks for every requirement scored 7 or below |
 | Research Brief | The evidence behind the Reality Check: typical paths, base rates, market context, gatekeepers |
-| The Roadmap | Phases scaled to your actual timeline, each with concrete actions, milestones, and weekly time estimates |
+| The Roadmap | Phases scaled to your actual timeline, each with a day-by-day schedule table, milestones, and weekly time estimates |
 | Risk & Contingency | A risk register with early warning signs, mitigations, and a credible Plan B |
 | Accountability & Tracking | Check-in cadence, metrics, and a self-maintainable tracking format |
 | Closing | An honest close — confidence grounded in preparation, not hype |
 | Roadmap at a Glance | One page. Dark navy. The whole plan at a glance for ongoing check-ins. |
 
-8 visual elements, populated fresh with your data every run from a standardized, pre-built template (not regenerated code): a Reality Check verdict box, a color-coded gap scoring table, a skill-gap radar chart, a roadmap timeline (Gantt-style) chart scaled to your actual timeline, a milestone table, a risk register table, a research summary table, and the final reference card.
+9 visual elements, populated fresh with your data every run from a standardized, pre-built template (not regenerated code): a Reality Check verdict box, a color-coded gap scoring table, a skill-gap radar chart, a roadmap timeline (Gantt-style) chart scaled to your actual timeline, a milestone table, a daily schedule table inside every phase, a risk register table, a research summary table, and the final reference card.
+
+Every field in the document is written to a hard word budget, enforced by the builder, so the plan stays scannable instead of drifting into pages of prose you will not reread.
 
 **Estimated run time:** 15-25 minutes (plus the time you spend answering the clarifying questions).
 
@@ -221,6 +238,7 @@ closed.
 |---|---|---|---|
 | API key needed | No | No | Yes |
 | Node.js needed | No | No | 18+ |
+| LibreOffice or Word needed for the PDF | No | No | No |
 | Python needed (for charts) | matplotlib, numpy on PATH — or [uv](https://docs.astral.sh/uv/) | matplotlib, numpy on PATH — or [uv](https://docs.astral.sh/uv/) | Direct `python` by default (install matplotlib, numpy, pdfminer.six, python-docx yourself), or pass `--uv` to auto-install via [uv](https://docs.astral.sh/uv/) |
 | Install step | 1 curl command | .skill file | none |
 
@@ -228,7 +246,7 @@ closed.
 
 ## For Maintainers — Publishing
 
-**Keep the prompt, schema, and builder trio in sync.** `references/master-prompt.md`'s VISUALS REQUIREMENTS and WORD DOCUMENT REQUIREMENTS sections, `references/builders/schema/*.json`, and `references/builders/{build_docx.mjs,chart_gantt.py,chart_radar.py}` describe the same contract three ways (prose, schema, implementation). Changing one without the others is how the prompt and the generated document drift apart. After any change to that contract, run `node references/builders/validate.mjs` before committing — see [CONTRIBUTING.md](./CONTRIBUTING.md).
+**Keep the prompt, schema, and builder trio in sync.** `references/master-prompt.md`'s VISUALS REQUIREMENTS and DOCUMENT REQUIREMENTS sections, `references/builders/schema/*.json`, and `references/builders/{doc_model.mjs,build_docx.mjs,chart_gantt.py,chart_radar.py}` describe the same contract three ways (prose, schema, implementation). Page order and section content live in `doc_model.mjs`; the renderers only draw blocks. Word budgets live in `budgets.mjs` and are restated in the master prompt's LENGTH BUDGETS section. Changing one without the others is how the prompt and the generated document drift apart. After any change to that contract, run `node references/builders/validate.mjs` before committing — see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 **Update the slash command (Claude Code users):**
 ```bash
